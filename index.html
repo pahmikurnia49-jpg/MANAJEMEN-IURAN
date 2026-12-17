@@ -113,6 +113,27 @@ tr:last-child td{border-bottom:0}
 .modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
 .success-box{text-align:center;padding:10px 0 6px}
 .success-icon{width:54px;height:54px;border-radius:50%;background:#e7f8ef;color:var(--green);display:grid;place-items:center;font-size:28px;font-weight:900;margin:0 auto 10px}
+.combo-wrap{position:relative;width:100%}
+.combo-input-wrap{position:relative;display:flex;align-items:center}
+.combo-input-wrap input{width:100%;padding:10px 36px 10px 12px}
+.combo-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--muted);padding:4px 8px;font-size:15px;border-radius:8px;line-height:1}
+.combo-clear:hover{background:#f1f5f9;color:var(--navy);transform:translateY(-50%)}
+.combo-list{margin-top:6px;border:1.5px solid var(--blue);border-radius:12px;background:white;box-shadow:0 8px 24px rgba(18,59,99,0.14);max-height:220px;overflow-y:auto;z-index:20}
+.combo-item{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:white;color:var(--ink);border-radius:0;border-bottom:1px solid #eef2f6;padding:9px 12px;text-align:left;font-weight:400;transition:background .1s}
+.combo-item:last-child{border-bottom:0}
+.combo-item:hover,.combo-item.active{background:var(--sky);transform:none;opacity:1}
+.combo-item-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.combo-item-name{font-weight:700;color:var(--navy);font-size:13px}
+.combo-item-sub{font-size:11px;color:var(--muted)}
+.combo-empty{padding:12px;text-align:center;font-size:12px;color:var(--muted)}
+.combo-hint{padding:6px 12px;font-size:11px;color:var(--muted);background:#f8fafc;border-bottom:1px solid #eef2f6}
+.selected-member-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid var(--green);background:#f0fdf6;border-radius:12px;flex-wrap:wrap}
+.selected-member-card.warn{border-color:#d97706;background:#fffbeb}
+.selected-member-info{min-width:0;flex:1}
+.selected-member-name{font-weight:800;color:var(--navy);font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.selected-member-sub{font-size:12px;color:#334155;margin-top:2px}
+.selected-member-actions{display:flex;gap:6px;flex-wrap:wrap}
+.selected-member-actions button{padding:5px 10px;font-size:11px;border-radius:8px}
 .loading-overlay{position:fixed;inset:0;background:rgba(18,59,99,0.7);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;color:white;gap:12px;font-weight:600}
 .spinner{width:40px;height:40px;border:4px solid rgba(255,255,255,0.25);border-top-color:var(--yellow);border-radius:50%;animation:spin 0.75s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -540,7 +561,7 @@ function render() {
           '</select>' +
         '</div>' +
         '<div class="formgrid">' +
-          '<div class="field"><label>Filter Status (untuk Rekap Peserta)</label>' +
+          '<div class="field"><label>Filter Status (untuk Rekap Peserta PDF/CSV)</label>' +
             '<select id="reportStatusFilter">' +
               '<option value="all">Semua Status</option>' +
               '<option value="lunas">Sudah Lunas</option>' +
@@ -550,7 +571,7 @@ function render() {
               '<option value="unpaid">Belum Bayar Sama Sekali</option>' +
             '</select>' +
           '</div>' +
-          '<div class="field"><label>Filter Kategori L/P (untuk Rekap Peserta)</label>' +
+          '<div class="field"><label>Filter Kategori L/P (Lunas &amp; Belum, Rekap, Lengkap)</label>' +
             '<select id="reportGenderFilter">' +
               '<option value="all">Semua (L &amp; P)</option>' +
               '<option value="L">Laki-laki</option>' +
@@ -560,13 +581,17 @@ function render() {
           '</div>' +
         '</div>' +
         '<div class="row" style="margin-top:8px">' +
-          '<button id="pdfBkuBtn">Unduh Laporan BKU (PDF)</button>' +
+          '<button id="pdfStatusBtn" style="background:var(--green)">Unduh Lunas &amp; Belum (PDF)</button>' +
+          '<button id="pdfFullBtn">Unduh Lengkap: BKU + Status (PDF)</button>' +
+          '<button id="pdfBkuBtn" class="secondary">Unduh Laporan BKU (PDF)</button>' +
           '<button id="pdfMembersBtn" class="secondary">Unduh Rekap Peserta (PDF)</button>' +
           '<button id="csvExportBtn" class="secondary">Ekspor Buku Kas (CSV)</button>' +
           '<button id="csvMembersBtn" class="secondary">Ekspor Rekap Peserta (CSV)</button>' +
         '</div>' +
-        '<p class="small" style="margin-top:12px;color:var(--muted)">File PDF diformat khusus dengan lebar kolom pas kertas A4, baris total akhir, dan nomor halaman otomatis.</p>' +
+        '<p class="small" style="margin-top:12px;color:var(--muted)"><b>Lunas &amp; Belum (PDF)</b> memisahkan daftar peserta yang sudah lunas, baru cicil, dan belum bayar beserta jumlah orang &amp; total rupiahnya. <b>Lengkap (PDF)</b> menggabungkan BKU dan Status Lunas &amp; Belum dalam 1 file.</p>' +
       '</div>';
+    $('#pdfStatusBtn').onclick = () => generatePdfReport('status');
+    $('#pdfFullBtn').onclick = () => generatePdfReport('full');
     $('#pdfBkuBtn').onclick = () => generatePdfReport('bku');
     $('#pdfMembersBtn').onclick = () => generatePdfReport('members');
     $('#csvExportBtn').onclick = () => exportCSV();
@@ -643,7 +668,10 @@ function renderFinanceDetails() {
     '<div class="panel" style="background:#fafbfc">' +
       '<div class="row" style="justify-content:space-between;margin-bottom:10px">' +
         '<h3 style="margin:0">Daftar Peserta &amp; Kartu Pembayaran</h3>' +
-        '<span id="memberFilterInfo" class="small" style="font-weight:600"></span>' +
+        '<div class="row" style="gap:8px">' +
+          '<span id="memberFilterInfo" class="small" style="font-weight:600"></span>' +
+          '<button type="button" class="success" id="pdfQuickStatusTop" style="padding:5px 10px;font-size:11px">PDF Lunas &amp; Belum</button>' +
+        '</div>' +
       '</div>' +
       '<div id="memberSummaryStrip"></div>' +
       '<div class="filter-bar">' +
@@ -677,7 +705,11 @@ function renderFinanceDetails() {
         '<h3 style="margin:0;color:var(--navy)">Riwayat Buku Kas</h3>' +
         '<span id="txCountInfo" class="small"></span>' +
       '</div>' +
-      '<button class="secondary" id="pdfQuickBku">Unduh BKU PDF</button>' +
+      '<div class="row" style="gap:6px">' +
+        '<button type="button" class="success" id="pdfQuickStatus">Lunas &amp; Belum (PDF)</button>' +
+        '<button type="button" class="secondary" id="pdfQuickBku">Unduh BKU PDF</button>' +
+        '<button type="button" id="pdfQuickFull">Lengkap (PDF)</button>' +
+      '</div>' +
     '</div>' +
     '<div class="filter-bar">' +
       '<input id="txSearch" class="grow" placeholder="Cari uraian, nama peserta, metode, atau no. kuitansi (KW-…)…" value="' + esc(txSearchQuery) + '">' +
@@ -699,7 +731,10 @@ function renderFinanceDetails() {
   $('#addMemberBtn').onclick = () => openMemberModal();
   $('#uploadExcelBtn').onclick = () => openExcelImportModal();
   $('#addTxBtn').onclick = () => openTransactionModal();
-  $('#pdfQuickBku').onclick = () => generatePdfReport('bku', selectedEvent.id);
+  $('#pdfQuickStatusTop').onclick = () => generatePdfReport('status', selectedEvent.id, 'all');
+  $('#pdfQuickStatus').onclick = () => generatePdfReport('status', selectedEvent.id, 'all');
+  $('#pdfQuickBku').onclick = () => generatePdfReport('bku', selectedEvent.id, 'all');
+  $('#pdfQuickFull').onclick = () => generatePdfReport('full', selectedEvent.id, 'all');
 
   $('#memberSearch').oninput = e => { memberSearchQuery = e.target.value; renderMemberRows(); };
   $('#memberStatusFilter').onchange = e => { memberFilterStatus = e.target.value; renderMemberRows(); };
@@ -1227,6 +1262,9 @@ function openPaymentSuccessModal(txId) {
 function openTransactionModal(t = null, memberId = '') {
   if (!selectedEvent) return;
   const isPay = t ? t.type === 'payment' : true;
+  const initialMemberId = t?.memberId || memberId || '';
+  const initialSnapshot = (t && t.memberId && !members.some(x => x.id === t.memberId)) ? (t.memberNameSnapshot || '(Peserta sudah dihapus)') : '';
+
   openModal(t ? 'Edit Transaksi' : 'Tambah Transaksi',
     '<div class="field"><label>Jenis Transaksi *</label>' +
       '<select name="type" id="txType">' +
@@ -1236,19 +1274,20 @@ function openTransactionModal(t = null, memberId = '') {
       '</select>' +
     '</div>' +
     '<div class="field" id="memberField">' +
-      '<label>Pilih Peserta *</label>' +
-      '<select name="memberId">' +
-        '<option value="">-- Pilih Peserta --</option>' +
-        members.map(m => {
-          const st = getMemberStats(m);
-          const gTag = m.gender ? ' [' + m.gender + ']' : '';
-          return '<option value="' + esc(m.id) + '" ' + ((t?.memberId || memberId) === m.id ? 'selected' : '') + '>' + esc(m.name) + gTag + ' (' + money(st.paid) + ' / ' + money(st.due) + ')</option>';
-        }).join('') +
-      '</select>' +
+      '<label for="memberComboInput">Cari &amp; Pilih Peserta *</label>' +
+      '<input type="hidden" name="memberId" id="txMemberId" value="' + esc(initialMemberId) + '">' +
+      '<div id="memberSelectedCard" class="selected-member-card hidden"></div>' +
+      '<div id="memberSearchBox" class="combo-wrap">' +
+        '<div class="combo-input-wrap">' +
+          '<input type="text" id="memberComboInput" autocomplete="off" placeholder="Ketik nama peserta atau no. HP…">' +
+          '<button type="button" id="memberComboClear" class="combo-clear hidden" title="Bersihkan teks">✕</button>' +
+        '</div>' +
+        '<div id="memberComboList" class="combo-list hidden"></div>' +
+      '</div>' +
     '</div>' +
     '<div class="formgrid">' +
       '<div class="field"><label>Tanggal *</label><input name="paymentDate" type="date" required value="' + esc(t?.paymentDate || today()) + '"></div>' +
-      '<div class="field"><label>Jumlah Nominal (Rp) *</label><input name="amount" type="number" min="1" step="1" required value="' + (t ? Number(t.amount || '') : '') + '"></div>' +
+      '<div class="field"><label>Jumlah Nominal (Rp) *</label><input name="amount" id="txAmount" type="number" min="1" step="1" required value="' + (t ? Number(t.amount || '') : '') + '"></div>' +
       '<div class="field"><label>Metode Pembayaran</label>' +
         '<select name="method">' +
           '<option value="Tunai" ' + ((t?.method || 'Tunai') === 'Tunai' ? 'selected' : '') + '>Tunai</option>' +
@@ -1263,8 +1302,16 @@ function openTransactionModal(t = null, memberId = '') {
       const type = f.get('type');
       const amount = Number(f.get('amount'));
       if (!Number.isFinite(amount) || amount <= 0) throw Error('Jumlah harus lebih dari nol.');
-      const selMemberId = type === 'payment' ? f.get('memberId') : '';
-      if (type === 'payment' && !selMemberId) throw Error('Pilih peserta untuk pembayaran iuran.');
+      const selMemberId = type === 'payment' ? String(f.get('memberId') || '').trim() : '';
+      if (type === 'payment' && !selMemberId) {
+        const inp = $('#memberComboInput');
+        if (inp) {
+          inp.focus();
+          renderComboList(inp.value);
+        }
+        const typed = (inp?.value || '').trim();
+        throw Error(typed ? 'Klik salah satu nama peserta dari daftar hasil pencarian.' : 'Ketik dan pilih peserta untuk pembayaran iuran.');
+      }
       const selMemberObj = selMemberId ? members.find(x => x.id === selMemberId) : null;
       const snapshotName = selMemberObj ? selMemberObj.name : (t?.memberId === selMemberId ? (t?.memberNameSnapshot || '') : '');
       const data = {
@@ -1296,8 +1343,215 @@ function openTransactionModal(t = null, memberId = '') {
       }
     }
   );
+
+  // Setup searchable participant combobox
   const typeSel = $('#txType');
   const memberField = $('#memberField');
+  const hiddenId = $('#txMemberId');
+  const selectedCard = $('#memberSelectedCard');
+  const searchBox = $('#memberSearchBox');
+  const comboInput = $('#memberComboInput');
+  const comboClear = $('#memberComboClear');
+  const comboList = $('#memberComboList');
+  const amountInput = $('#txAmount');
+  const modalErr = $('#modalError');
+  const modalEl = $('#modalRoot .modal');
+
+  let currentMatches = [];
+  let activeIdx = -1;
+
+  function normSearch(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+
+  function getFilteredMembers(rawQ) {
+    const q = normSearch(rawQ).trim();
+    if (!q) return members.slice();
+    const prefix = [];
+    const contains = [];
+    members.forEach(m => {
+      const n = normSearch(m.name);
+      const p = normSearch(m.phone);
+      const gOk = (q === 'l' && m.gender === 'L')
+        || (q === 'p' && m.gender === 'P')
+        || (q.length >= 2 && normSearch(genderLabel(m.gender)).includes(q));
+      if (n.startsWith(q)) prefix.push(m);
+      else if (n.includes(q) || (p && p.includes(q)) || gOk) contains.push(m);
+    });
+    return prefix.concat(contains);
+  }
+
+  function closeComboList() {
+    comboList.classList.add('hidden');
+    activeIdx = -1;
+  }
+
+  function selectMember(mId, fallbackName) {
+    hiddenId.value = mId;
+    closeComboList();
+    if (modalErr) modalErr.textContent = '';
+    const m = members.find(x => x.id === mId);
+    if (m) {
+      const st = getMemberStats(m);
+      selectedCard.classList.remove('warn');
+      selectedCard.innerHTML =
+        '<div class="selected-member-info">' +
+          '<div class="selected-member-name">' + esc(m.name) + ' ' + genderPill(m.gender) + ' ' + statusBadgeHtml(st.status) + '</div>' +
+          '<div class="selected-member-sub">Terbayar <b>' + money(st.paid) + '</b> / Wajib ' + money(st.due) +
+            (st.sisa > 0 ? ' · Sisa <b style="color:var(--red)">' + money(st.sisa) + '</b>' : ' · Lunas') +
+            (m.phone ? ' · ' + esc(m.phone) : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="selected-member-actions">' +
+          (!t && st.sisa > 0 ? '<button type="button" class="success" id="fillRemainingBtn">Isi Sisa</button>' : '') +
+          '<button type="button" class="secondary" id="changeMemberBtn">Ganti</button>' +
+        '</div>';
+      const fillBtn = $('#fillRemainingBtn');
+      if (fillBtn) {
+        fillBtn.onclick = () => {
+          amountInput.value = st.sisa;
+          amountInput.focus();
+        };
+      }
+    } else {
+      selectedCard.classList.add('warn');
+      selectedCard.innerHTML =
+        '<div class="selected-member-info">' +
+          '<div class="selected-member-name">' + esc(fallbackName || '(Peserta sudah dihapus)') + '</div>' +
+          '<div class="selected-member-sub">Peserta ini sudah dihapus dari daftar aktif.</div>' +
+        '</div>' +
+        '<div class="selected-member-actions">' +
+          '<button type="button" class="secondary" id="changeMemberBtn">Ganti</button>' +
+        '</div>';
+    }
+    selectedCard.classList.remove('hidden');
+    searchBox.classList.add('hidden');
+    $('#changeMemberBtn').onclick = () => {
+      hiddenId.value = '';
+      selectedCard.classList.add('hidden');
+      searchBox.classList.remove('hidden');
+      comboInput.value = '';
+      comboClear.classList.add('hidden');
+      comboInput.focus();
+      renderComboList('');
+    };
+  }
+
+  function renderComboList(rawQ) {
+    const q = String(rawQ || '');
+    comboClear.classList.toggle('hidden', q.length === 0);
+    if (members.length === 0) {
+      currentMatches = [];
+      comboList.innerHTML = '<div class="combo-empty">Belum ada peserta pada kegiatan ini. Tambahkan peserta terlebih dahulu.</div>';
+      comboList.classList.remove('hidden');
+      return;
+    }
+    const allMatches = getFilteredMembers(q);
+    const maxShow = 40;
+    currentMatches = allMatches.slice(0, maxShow);
+    activeIdx = currentMatches.length > 0 ? 0 : -1;
+
+    if (allMatches.length === 0) {
+      comboList.innerHTML = '<div class="combo-empty">Tidak ditemukan peserta dengan kata kunci "<b>' + esc(q.trim()) + '</b>".</div>';
+      comboList.classList.remove('hidden');
+      return;
+    }
+
+    const hint = allMatches.length > maxShow
+      ? '<div class="combo-hint">Menampilkan ' + maxShow + ' dari ' + allMatches.length + ' peserta — ketik nama lebih spesifik.</div>'
+      : (!q.trim() && allMatches.length > 6 ? '<div class="combo-hint">Ditemukan ' + allMatches.length + ' peserta — ketik nama atau no. HP untuk mempersempit.</div>' : '');
+
+    comboList.innerHTML = hint + currentMatches.map((m, i) => {
+      const st = getMemberStats(m);
+      return '<button type="button" class="combo-item' + (i === activeIdx ? ' active' : '') + '" data-combo-idx="' + i + '">' +
+        '<div class="combo-item-top">' +
+          '<span class="combo-item-name">' + esc(m.name) + ' ' + genderPill(m.gender) + '</span>' +
+          statusBadgeHtml(st.status) +
+        '</div>' +
+        '<div class="combo-item-sub">' +
+          (m.phone ? esc(m.phone) + ' · ' : '') +
+          'Terbayar ' + money(st.paid) + ' / ' + money(st.due) +
+          (st.sisa > 0 ? ' · Sisa ' + money(st.sisa) : '') +
+        '</div>' +
+      '</button>';
+    }).join('');
+    comboList.classList.remove('hidden');
+
+    comboList.querySelectorAll('[data-combo-idx]').forEach(btn => {
+      btn.onmousedown = e => { e.preventDefault(); }; // keep focus clean before click
+      btn.onclick = () => {
+        const idx = Number(btn.getAttribute('data-combo-idx'));
+        const picked = currentMatches[idx];
+        if (picked) {
+          selectMember(picked.id);
+          if (!t && !amountInput.value) amountInput.focus();
+        }
+      };
+    });
+  }
+
+  function highlightActive() {
+    const items = comboList.querySelectorAll('[data-combo-idx]');
+    items.forEach((el, i) => {
+      const isAct = i === activeIdx;
+      el.classList.toggle('active', isAct);
+      if (isAct && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  }
+
+  comboInput.onfocus = () => renderComboList(comboInput.value);
+  comboInput.oninput = () => {
+    hiddenId.value = '';
+    renderComboList(comboInput.value);
+  };
+  comboClear.onclick = () => {
+    comboInput.value = '';
+    hiddenId.value = '';
+    comboInput.focus();
+    renderComboList('');
+  };
+  comboInput.onkeydown = e => {
+    const listOpen = !comboList.classList.contains('hidden');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (!listOpen) { renderComboList(comboInput.value); return; }
+      if (currentMatches.length > 0) {
+        activeIdx = (activeIdx + 1) % currentMatches.length;
+        highlightActive();
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (listOpen && currentMatches.length > 0) {
+        activeIdx = (activeIdx - 1 + currentMatches.length) % currentMatches.length;
+        highlightActive();
+      }
+    } else if (e.key === 'Enter' && listOpen && currentMatches.length > 0) {
+      e.preventDefault();
+      const picked = currentMatches[activeIdx >= 0 ? activeIdx : 0];
+      if (picked) {
+        selectMember(picked.id);
+        if (!t && !amountInput.value) amountInput.focus();
+      }
+    } else if (e.key === 'Escape' && listOpen) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeComboList();
+    }
+  };
+  if (modalEl) {
+    modalEl.addEventListener('click', e => {
+      if (!searchBox.contains(e.target)) closeComboList();
+    });
+  }
+
+  if (initialMemberId) {
+    selectMember(initialMemberId, initialSnapshot);
+  } else if (isPay && window.matchMedia && window.matchMedia('(min-width: 769px)').matches) {
+    setTimeout(() => { if (document.body.contains(comboInput) && typeSel.value === 'payment') comboInput.focus(); }, 30);
+  }
+
   const updateF = () => memberField.classList.toggle('hidden', typeSel.value !== 'payment');
   typeSel.onchange = updateF;
   updateF();
@@ -1460,7 +1714,351 @@ function downloadMemberCardPdf(m, payList, st) {
   toast('Kartu Riwayat PDF diunduh.');
 }
 
-async function generatePdfReport(type, evId) {
+function genderBreakdownText(list) {
+  const cL = list.filter(x => x.m.gender === 'L').length;
+  const cP = list.filter(x => x.m.gender === 'P').length;
+  const cU = list.length - cL - cP;
+  if (!list.length) return '0 peserta';
+  let txt = cL + ' L, ' + cP + ' P';
+  if (cU > 0) txt += ', ' + cU + ' blm diatur';
+  return txt;
+}
+
+function drawPdfHeader(pdf, title, subtitleLines) {
+  let y = 14;
+  pdf.setFontSize(14);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(18, 59, 99);
+  pdf.text(title, 14, y);
+  y += 5.5;
+  pdf.setFont(undefined, 'normal');
+  pdf.setFontSize(8.8);
+  pdf.setTextColor(80, 92, 110);
+  (subtitleLines || []).forEach(line => {
+    const wrapped = pdf.splitTextToSize(String(line), 182);
+    wrapped.forEach(wLine => {
+      pdf.text(wLine, 14, y);
+      y += 4.2;
+    });
+  });
+  pdf.setDrawColor(18, 59, 99);
+  pdf.setLineWidth(0.5);
+  pdf.line(14, y, 196, y);
+  return y + 4;
+}
+
+function drawKpiBoxes(pdf, boxes, y) {
+  const count = boxes.length;
+  const gap = 3;
+  const boxW = (182 - gap * (count - 1)) / count;
+  const boxH = 19;
+  boxes.forEach((b, i) => {
+    const x = 14 + i * (boxW + gap);
+    pdf.setFillColor(248, 250, 252);
+    pdf.setDrawColor(215, 224, 236);
+    pdf.setLineWidth(0.25);
+    pdf.roundedRect(x, y, boxW, boxH, 1.8, 1.8, 'FD');
+    pdf.setFillColor(b.accent[0], b.accent[1], b.accent[2]);
+    pdf.rect(x, y + 1.5, 1.4, boxH - 3, 'F');
+    pdf.setFontSize(6.6);
+    pdf.setFont(undefined, 'bold');
+    pdf.setTextColor(100, 116, 139);
+    pdf.text(b.label, x + 3.4, y + 4.8);
+    pdf.setFontSize(b.bigSize || 10.5);
+    pdf.setTextColor(b.valColor ? b.valColor[0] : 18, b.valColor ? b.valColor[1] : 59, b.valColor ? b.valColor[2] : 99);
+    pdf.text(String(b.value), x + 3.4, y + 10.8);
+    pdf.setFont(undefined, 'normal');
+    pdf.setFontSize(6.5);
+    pdf.setTextColor(71, 85, 105);
+    if (b.sub1) pdf.text(String(b.sub1), x + 3.4, y + 14.5);
+    if (b.sub2) pdf.text(String(b.sub2), x + 3.4, y + 17.5);
+  });
+  return y + boxH + 4.5;
+}
+
+function stampPdfPageNumbers(pdf, footerLeft) {
+  const total = pdf.getNumberOfPages();
+  for (let p = 1; p <= total; p++) {
+    pdf.setPage(p);
+    pdf.setDrawColor(226, 232, 240);
+    pdf.setLineWidth(0.2);
+    pdf.line(14, 284, 196, 284);
+    pdf.setFont(undefined, 'normal');
+    pdf.setFontSize(7.5);
+    pdf.setTextColor(130, 142, 160);
+    pdf.text(footerLeft, 14, 289);
+    pdf.text('Halaman ' + p + ' dari ' + total, 196, 289, { align: 'right' });
+  }
+}
+
+function drawBkuSection(pdf) {
+  const allStats = members.map(m => ({ m, st: getMemberStats(m) }));
+  const cLunas = allStats.filter(x => x.st.status === 'lunas').length;
+  const cCicil = allStats.filter(x => x.st.status === 'cicil').length;
+  const cUnpaid = allStats.filter(x => x.st.status === 'unpaid').length;
+
+  let y = drawPdfHeader(pdf, 'LAPORAN BUKU KAS UMUM (BKU)', [
+    'Kegiatan: ' + selectedEvent.name + '  |  Tanggal Cetak: ' + dateFmt(today()),
+    'Ringkasan Peserta: ' + allStats.length + ' orang (' + genderBreakdownText(allStats) + ')  |  ' + cLunas + ' Lunas · ' + cCicil + ' Cicilan · ' + cUnpaid + ' Belum Bayar'
+  ]);
+
+  const opening = Number(selectedEvent.openingBalance || 0);
+  let runBalance = opening;
+  let totalMasuk = 0;
+  let totalKeluar = 0;
+  let no = 1;
+  const sorted = [...transactions].sort((a, b) => (a.paymentDate || '').localeCompare(b.paymentDate || ''));
+  const rows = [
+    ['-', dateFmt(selectedEvent.startDate), 'Saldo Awal Kegiatan', '-', '-', '-', money(runBalance)]
+  ];
+
+  sorted.forEach(t => {
+    if (t.status === 'void') return;
+    const masuk = t.type !== 'expense' ? Number(t.amount || 0) : 0;
+    const keluar = t.type === 'expense' ? Number(t.amount || 0) : 0;
+    totalMasuk += masuk;
+    totalKeluar += keluar;
+    runBalance += (masuk - keluar);
+    rows.push([
+      no++,
+      dateFmt(t.paymentDate),
+      t.note || typeName(t.type),
+      (t.memberId || t.memberNameSnapshot) ? memberName(t.memberId, t) : '-',
+      masuk > 0 ? money(masuk) : '-',
+      keluar > 0 ? money(keluar) : '-',
+      money(runBalance)
+    ]);
+  });
+
+  y = drawKpiBoxes(pdf, [
+    { label: 'SALDO AWAL', value: money(opening), bigSize: 9.2, accent: [100, 116, 139], sub1: dateFmt(selectedEvent.startDate) },
+    { label: 'TOTAL PEMASUKAN', value: money(totalMasuk), bigSize: 9.2, accent: [31, 111, 235], valColor: [29, 78, 216], sub1: sorted.filter(t => t.status !== 'void' && t.type !== 'expense').length + ' transaksi masuk' },
+    { label: 'TOTAL PENGELUARAN', value: money(totalKeluar), bigSize: 9.2, accent: [180, 35, 24], valColor: [180, 35, 24], sub1: sorted.filter(t => t.status !== 'void' && t.type === 'expense').length + ' transaksi keluar' },
+    { label: 'SALDO AKHIR', value: money(runBalance), bigSize: 9.2, accent: [19, 117, 71], valColor: [19, 117, 71], sub1: 'Per ' + dateFmt(today()) }
+  ], y);
+
+  pdf.autoTable({
+    startY: y,
+    head: [['No', 'Tanggal', 'Uraian Transaksi', 'Peserta', 'Masuk', 'Keluar', 'Saldo']],
+    body: rows,
+    foot: [['', '', 'TOTAL MUTASI & SALDO AKHIR', '', money(totalMasuk), money(totalKeluar), money(runBalance)]],
+    theme: 'striped',
+    headStyles: { fillColor: [18, 59, 99], fontSize: 8, fontStyle: 'bold' },
+    footStyles: { fillColor: [234, 243, 255], textColor: [18, 59, 99], fontSize: 7.5, fontStyle: 'bold' },
+    styles: { fontSize: 7.5, cellPadding: 2, overflow: 'linebreak' },
+    margin: { top: 14, bottom: 16, left: 14, right: 14 },
+    columnStyles: {
+      0: { cellWidth: 8 },
+      1: { cellWidth: 20 },
+      2: { cellWidth: 46 },
+      3: { cellWidth: 33 },
+      4: { cellWidth: 25, halign: 'right' },
+      5: { cellWidth: 25, halign: 'right' },
+      6: { cellWidth: 25, halign: 'right' }
+    }
+  });
+}
+
+function drawStatusReportSection(pdf, fGender) {
+  const genderFilter = fGender || 'all';
+  const scoped = members
+    .map(m => {
+      const payList = getMemberPayments(m.id);
+      const lastDate = payList.length ? payList[payList.length - 1].paymentDate : '';
+      return { m, st: getMemberStats(m), payCount: payList.length, lastDate };
+    })
+    .filter(({ m }) => matchMemberGender(m, genderFilter));
+
+  const lunasList = scoped.filter(x => x.st.status === 'lunas');
+  const cicilList = scoped.filter(x => x.st.status === 'cicil');
+  const unpaidList = scoped.filter(x => x.st.status === 'unpaid');
+  const totalCount = scoped.length;
+  const belumLunasCount = cicilList.length + unpaidList.length;
+
+  const sumDue = scoped.reduce((s, x) => s + x.st.due, 0);
+  const sumPaid = scoped.reduce((s, x) => s + x.st.paid, 0);
+  const sumSisa = scoped.reduce((s, x) => s + x.st.sisa, 0);
+  const lunasPaid = lunasList.reduce((s, x) => s + x.st.paid, 0);
+  const cicilDue = cicilList.reduce((s, x) => s + x.st.due, 0);
+  const cicilPaid = cicilList.reduce((s, x) => s + x.st.paid, 0);
+  const cicilSisa = cicilList.reduce((s, x) => s + x.st.sisa, 0);
+  const unpaidDue = unpaidList.reduce((s, x) => s + x.st.due, 0);
+  const unpaidSisa = unpaidList.reduce((s, x) => s + x.st.sisa, 0);
+
+  const pctLunas = totalCount > 0 ? Math.round((lunasList.length / totalCount) * 100) : 0;
+  const pctMoney = sumDue > 0 ? Math.round((Math.min(sumPaid, sumDue) / sumDue) * 100) : (totalCount > 0 ? 100 : 0);
+
+  let y = drawPdfHeader(pdf, 'LAPORAN STATUS PEMBAYARAN (LUNAS & BELUM LUNAS)', [
+    'Kegiatan: ' + selectedEvent.name + '  |  Tanggal Cetak: ' + dateFmt(today()),
+    'Kategori: ' + filterGenderLabel(genderFilter) + '  |  Iuran Acuan: ' + money(selectedEvent.defaultFee)
+  ]);
+
+  y = drawKpiBoxes(pdf, [
+    { label: 'TOTAL PESERTA', value: totalCount + ' org', accent: [18, 59, 99], sub1: genderBreakdownText(scoped), sub2: 'Wajib: ' + money(sumDue) },
+    { label: 'SUDAH LUNAS (' + pctLunas + '%)', value: lunasList.length + ' org', accent: [19, 117, 71], valColor: [19, 117, 71], sub1: genderBreakdownText(lunasList), sub2: 'Masuk: ' + money(lunasPaid) },
+    { label: 'BARU CICILAN', value: cicilList.length + ' org', accent: [217, 154, 0], valColor: [154, 103, 0], sub1: genderBreakdownText(cicilList), sub2: 'Sisa: ' + money(cicilSisa) },
+    { label: 'BELUM BAYAR (Rp 0)', value: unpaidList.length + ' org', accent: [180, 35, 24], valColor: [180, 35, 24], sub1: genderBreakdownText(unpaidList), sub2: 'Sisa: ' + money(unpaidSisa) }
+  ], y);
+
+  // Compact highlight bar
+  pdf.setFillColor(234, 243, 255);
+  pdf.setDrawColor(191, 219, 254);
+  pdf.roundedRect(14, y, 182, 8.5, 1.5, 1.5, 'FD');
+  pdf.setFont(undefined, 'bold');
+  pdf.setFontSize(7.8);
+  pdf.setTextColor(18, 59, 99);
+  pdf.text(
+    'Total Belum Lunas: ' + belumLunasCount + ' org (' + cicilList.length + ' cicil + ' + unpaidList.length + ' blm bayar)' +
+    '   |   Uang Masuk Iuran: ' + money(sumPaid) + ' (' + pctMoney + '%)' +
+    '   |   Sisa Tunggakan: ' + money(sumSisa),
+    105, y + 5.5, { align: 'center' }
+  );
+  y += 13;
+
+  function sectionHeading(title, sub, rgb) {
+    if (y > 246) { pdf.addPage(); y = 16; }
+    pdf.setFillColor(rgb[0], rgb[1], rgb[2]);
+    pdf.rect(14, y - 3.6, 2, 5.2, 'F');
+    pdf.setFont(undefined, 'bold');
+    pdf.setFontSize(9.5);
+    pdf.setTextColor(rgb[0], rgb[1], rgb[2]);
+    pdf.text(title, 18, y);
+    if (sub) {
+      pdf.setFont(undefined, 'normal');
+      pdf.setFontSize(7.8);
+      pdf.setTextColor(100, 116, 139);
+      pdf.text(sub, 196, y, { align: 'right' });
+    }
+    y += 2.6;
+  }
+
+  // A. Sudah Lunas
+  sectionHeading(
+    'A. SUDAH LUNAS (' + lunasList.length + ' orang)',
+    genderBreakdownText(lunasList) + ' · Terbayar ' + money(lunasPaid),
+    [19, 117, 71]
+  );
+  const lunasRows = lunasList.map(({ m, st, lastDate }, i) => [
+    i + 1,
+    m.name,
+    m.gender || '-',
+    m.phone || '-',
+    money(st.due),
+    money(st.paid),
+    lastDate ? dateFmt(lastDate) : '-'
+  ]);
+  pdf.autoTable({
+    startY: y,
+    head: [['No', 'Nama Peserta', 'JK', 'No. HP', 'Wajib Iuran', 'Terbayar', 'Tgl Terakhir']],
+    body: lunasRows.length ? lunasRows : [['-', 'Belum ada peserta yang lunas.', '-', '-', '-', '-', '-']],
+    foot: lunasRows.length ? [['', 'SUBTOTAL SUDAH LUNAS (' + lunasList.length + ' org)', '', '', money(lunasList.reduce((s, x) => s + x.st.due, 0)), money(lunasPaid), '']] : undefined,
+    theme: 'striped',
+    headStyles: { fillColor: [19, 117, 71], fontSize: 7.8, fontStyle: 'bold' },
+    footStyles: { fillColor: [231, 248, 239], textColor: [19, 117, 71], fontSize: 7.5, fontStyle: 'bold' },
+    styles: { fontSize: 7.4, cellPadding: 2, overflow: 'linebreak' },
+    margin: { top: 14, bottom: 16, left: 14, right: 14 },
+    columnStyles: {
+      0: { cellWidth: 8 },
+      1: { cellWidth: 50 },
+      2: { cellWidth: 10, halign: 'center' },
+      3: { cellWidth: 28 },
+      4: { cellWidth: 28, halign: 'right' },
+      5: { cellWidth: 28, halign: 'right' },
+      6: { cellWidth: 30, halign: 'center' }
+    }
+  });
+  y = (pdf.lastAutoTable?.finalY || y) + 7;
+
+  // B. Cicilan / Belum Lunas Sebagian
+  sectionHeading(
+    'B. BELUM LUNAS — BARU CICILAN (' + cicilList.length + ' orang)',
+    genderBreakdownText(cicilList) + ' · Masuk ' + money(cicilPaid) + ' · Sisa ' + money(cicilSisa),
+    [154, 103, 0]
+  );
+  const cicilRows = cicilList.map(({ m, st }, i) => [
+    i + 1,
+    m.name,
+    m.gender || '-',
+    m.phone || '-',
+    money(st.due),
+    money(st.paid),
+    money(st.sisa)
+  ]);
+  pdf.autoTable({
+    startY: y,
+    head: [['No', 'Nama Peserta', 'JK', 'No. HP', 'Wajib Iuran', 'Terbayar', 'Sisa']],
+    body: cicilRows.length ? cicilRows : [['-', 'Tidak ada peserta dengan status cicilan.', '-', '-', '-', '-', '-']],
+    foot: cicilRows.length ? [['', 'SUBTOTAL CICILAN (' + cicilList.length + ' org)', '', '', money(cicilDue), money(cicilPaid), money(cicilSisa)]] : undefined,
+    theme: 'striped',
+    headStyles: { fillColor: [180, 120, 0], fontSize: 7.8, fontStyle: 'bold' },
+    footStyles: { fillColor: [255, 248, 223], textColor: [115, 91, 0], fontSize: 7.5, fontStyle: 'bold' },
+    styles: { fontSize: 7.4, cellPadding: 2, overflow: 'linebreak' },
+    margin: { top: 14, bottom: 16, left: 14, right: 14 },
+    columnStyles: {
+      0: { cellWidth: 8 },
+      1: { cellWidth: 52 },
+      2: { cellWidth: 10, halign: 'center' },
+      3: { cellWidth: 28 },
+      4: { cellWidth: 28, halign: 'right' },
+      5: { cellWidth: 28, halign: 'right' },
+      6: { cellWidth: 28, halign: 'right' }
+    }
+  });
+  y = (pdf.lastAutoTable?.finalY || y) + 7;
+
+  // C. Belum Bayar Sama Sekali
+  sectionHeading(
+    'C. BELUM BAYAR SAMA SEKALI (' + unpaidList.length + ' orang)',
+    genderBreakdownText(unpaidList) + ' · Sisa ' + money(unpaidSisa),
+    [180, 35, 24]
+  );
+  const unpaidRows = unpaidList.map(({ m, st }, i) => [
+    i + 1,
+    m.name,
+    m.gender || '-',
+    m.phone || '-',
+    money(st.due),
+    money(st.sisa)
+  ]);
+  pdf.autoTable({
+    startY: y,
+    head: [['No', 'Nama Peserta', 'JK', 'No. HP', 'Wajib Iuran', 'Sisa Tunggakan']],
+    body: unpaidRows.length ? unpaidRows : [['-', 'Semua peserta sudah melakukan pembayaran.', '-', '-', '-', '-']],
+    foot: unpaidRows.length ? [['', 'SUBTOTAL BELUM BAYAR (' + unpaidList.length + ' org)', '', '', money(unpaidDue), money(unpaidSisa)]] : undefined,
+    theme: 'striped',
+    headStyles: { fillColor: [180, 35, 24], fontSize: 7.8, fontStyle: 'bold' },
+    footStyles: { fillColor: [255, 240, 239], textColor: [180, 35, 24], fontSize: 7.5, fontStyle: 'bold' },
+    styles: { fontSize: 7.4, cellPadding: 2, overflow: 'linebreak' },
+    margin: { top: 14, bottom: 16, left: 14, right: 14 },
+    columnStyles: {
+      0: { cellWidth: 8 },
+      1: { cellWidth: 62 },
+      2: { cellWidth: 10, halign: 'center' },
+      3: { cellWidth: 36 },
+      4: { cellWidth: 33, halign: 'right' },
+      5: { cellWidth: 33, halign: 'right' }
+    }
+  });
+  y = (pdf.lastAutoTable?.finalY || y) + 6;
+
+  // Grand total summary block
+  if (y > 256) { pdf.addPage(); y = 16; }
+  pdf.setFillColor(244, 247, 251);
+  pdf.setDrawColor(18, 59, 99);
+  pdf.setLineWidth(0.35);
+  pdf.roundedRect(14, y, 182, 18, 1.8, 1.8, 'FD');
+  pdf.setFont(undefined, 'bold');
+  pdf.setFontSize(8.2);
+  pdf.setTextColor(18, 59, 99);
+  pdf.text('REKAPITULASI KESELURUHAN (' + totalCount + ' PESERTA)', 18, y + 5.5);
+  pdf.setFont(undefined, 'normal');
+  pdf.setFontSize(7.6);
+  pdf.setTextColor(30, 41, 59);
+  pdf.text('Total Wajib Iuran: ' + money(sumDue) + '   |   Total Terbayar: ' + money(sumPaid) + ' (' + pctMoney + '%)   |   Total Sisa Tunggakan: ' + money(sumSisa), 18, y + 10.6);
+  pdf.text('Sudah Lunas: ' + lunasList.length + ' org (' + pctLunas + '%)   |   Belum Lunas: ' + belumLunasCount + ' org (' + cicilList.length + ' cicilan, ' + unpaidList.length + ' belum bayar)', 18, y + 15.1);
+}
+
+async function generatePdfReport(type, evId, genderOverride) {
   const targetId = evId || $('#reportEvent')?.value || selectedEvent?.id;
   if (!targetId) { toast('Pilih kegiatan terlebih dahulu.'); return; }
 
@@ -1470,76 +2068,31 @@ async function generatePdfReport(type, evId) {
     const jsPDF = window.jspdf ? window.jspdf.jsPDF : null;
     if (!jsPDF) { toast('Library PDF belum siap.'); return; }
     const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
-    const pageCountExp = '{total_pages_count_string}';
+    const fGender = genderOverride !== undefined ? genderOverride : ($('#reportGenderFilter')?.value || 'all');
+    const footerLeft = (selectedEvent?.name || 'Manajemen Iuran') + ' · Dicetak ' + dateFmt(today());
 
     if (type === 'bku') {
-      pdf.setFontSize(15); pdf.setTextColor(18, 59, 99); pdf.text('LAPORAN BUKU KAS UMUM (BKU)', 14, 15);
-      pdf.setFontSize(9.5); pdf.setTextColor(100);
-      pdf.text('Kegiatan: ' + selectedEvent.name + '  |  Tanggal Cetak: ' + dateFmt(today()), 14, 21);
-      pdf.setDrawColor(18, 59, 99); pdf.line(14, 23, 196, 23);
-
-      let runBalance = Number(selectedEvent.openingBalance || 0);
-      let totalMasuk = 0;
-      let totalKeluar = 0;
-      let no = 1;
-      const sorted = [...transactions].sort((a, b) => (a.paymentDate || '').localeCompare(b.paymentDate || ''));
-      const rows = [
-        ['-', dateFmt(selectedEvent.startDate), 'Saldo Awal Kegiatan', '-', '-', '-', money(runBalance)]
-      ];
-
-      sorted.forEach(t => {
-        if (t.status === 'void') return;
-        const masuk = t.type !== 'expense' ? Number(t.amount || 0) : 0;
-        const keluar = t.type === 'expense' ? Number(t.amount || 0) : 0;
-        totalMasuk += masuk;
-        totalKeluar += keluar;
-        runBalance += (masuk - keluar);
-        rows.push([
-          no++,
-          dateFmt(t.paymentDate),
-          t.note || typeName(t.type),
-          (t.memberId || t.memberNameSnapshot) ? memberName(t.memberId, t) : '-',
-          masuk > 0 ? money(masuk) : '-',
-          keluar > 0 ? money(keluar) : '-',
-          money(runBalance)
-        ]);
-      });
-
-      pdf.autoTable({
-        startY: 27,
-        head: [['No', 'Tanggal', 'Uraian Transaksi', 'Peserta', 'Masuk', 'Keluar', 'Saldo']],
-        body: rows,
-        foot: [['', '', 'TOTAL MUTASI & SALDO AKHIR', '', money(totalMasuk), money(totalKeluar), money(runBalance)]],
-        theme: 'striped',
-        headStyles: { fillColor: [18, 59, 99], fontSize: 8, fontStyle: 'bold' },
-        footStyles: { fillColor: [234, 243, 255], textColor: [18, 59, 99], fontSize: 7.5, fontStyle: 'bold' },
-        styles: { fontSize: 7.5, cellPadding: 2, overflow: 'linebreak' },
-        margin: { left: 14, right: 14 },
-        columnStyles: {
-          0: { cellWidth: 8 },
-          1: { cellWidth: 20 },
-          2: { cellWidth: 46 },
-          3: { cellWidth: 33 },
-          4: { cellWidth: 25, halign: 'right' },
-          5: { cellWidth: 25, halign: 'right' },
-          6: { cellWidth: 25, halign: 'right' }
-        },
-        didDrawPage: data => {
-          pdf.setFontSize(8); pdf.setTextColor(150);
-          pdf.text('Halaman ' + data.pageNumber + ' dari ' + pageCountExp, 196, 287, { align: 'right' });
-        }
-      });
-      if (typeof pdf.putTotalPages === 'function') pdf.putTotalPages(pageCountExp);
+      drawBkuSection(pdf);
+      stampPdfPageNumbers(pdf, footerLeft);
       pdf.save('Laporan-BKU-' + slug(selectedEvent.name) + '.pdf');
+    } else if (type === 'status') {
+      drawStatusReportSection(pdf, fGender);
+      stampPdfPageNumbers(pdf, footerLeft);
+      const gSuffix = fGender !== 'all' ? '-' + fGender : '';
+      pdf.save('Laporan-Lunas-Belum-' + slug(selectedEvent.name) + gSuffix + '.pdf');
+    } else if (type === 'full') {
+      drawBkuSection(pdf);
+      pdf.addPage();
+      drawStatusReportSection(pdf, fGender);
+      stampPdfPageNumbers(pdf, footerLeft);
+      const gSuffix = fGender !== 'all' ? '-' + fGender : '';
+      pdf.save('Laporan-Lengkap-' + slug(selectedEvent.name) + gSuffix + '.pdf');
     } else {
       const fStatus = $('#reportStatusFilter')?.value || 'all';
-      const fGender = $('#reportGenderFilter')?.value || 'all';
       const list = members
         .map(m => ({ m, st: getMemberStats(m) }))
         .filter(({ m, st }) => matchMemberStatus(st, fStatus) && matchMemberGender(m, fGender));
 
-      const cL = list.filter(x => x.m.gender === 'L').length;
-      const cP = list.filter(x => x.m.gender === 'P').length;
       const cLunas = list.filter(x => x.st.status === 'lunas').length;
       const cCicil = list.filter(x => x.st.status === 'cicil').length;
       const cUnpaid = list.filter(x => x.st.status === 'unpaid').length;
@@ -1547,13 +2100,11 @@ async function generatePdfReport(type, evId) {
       const sumPaid = list.reduce((s, x) => s + x.st.paid, 0);
       const sumSisa = list.reduce((s, x) => s + x.st.sisa, 0);
 
-      pdf.setFontSize(15); pdf.setTextColor(18, 59, 99); pdf.text('REKAPITULASI PEMBAYARAN IURAN PESERTA', 14, 15);
-      pdf.setFontSize(9); pdf.setTextColor(100);
-      pdf.text('Kegiatan: ' + selectedEvent.name + '  |  Tanggal Cetak: ' + dateFmt(today()), 14, 21);
-      pdf.text('Filter: ' + filterStatusLabel(fStatus) + ' · ' + filterGenderLabel(fGender), 14, 26);
-      pdf.setTextColor(30);
-      pdf.text('Ringkasan: ' + list.length + ' Peserta (' + cL + ' L, ' + cP + ' P)  |  ' + cLunas + ' Lunas · ' + cCicil + ' Cicilan · ' + cUnpaid + ' Belum Bayar', 14, 31);
-      pdf.setDrawColor(18, 59, 99); pdf.line(14, 33.5, 196, 33.5);
+      const yStart = drawPdfHeader(pdf, 'REKAPITULASI PEMBAYARAN IURAN PESERTA', [
+        'Kegiatan: ' + selectedEvent.name + '  |  Tanggal Cetak: ' + dateFmt(today()),
+        'Filter: ' + filterStatusLabel(fStatus) + ' · ' + filterGenderLabel(fGender),
+        'Ringkasan: ' + list.length + ' Peserta (' + genderBreakdownText(list) + ')  |  ' + cLunas + ' Lunas · ' + cCicil + ' Cicilan · ' + cUnpaid + ' Belum Bayar'
+      ]);
 
       const rows = list.map(({ m, st }, i) => [
         i + 1,
@@ -1567,7 +2118,7 @@ async function generatePdfReport(type, evId) {
       ]);
 
       pdf.autoTable({
-        startY: 37,
+        startY: yStart,
         head: [['No', 'Nama Peserta', 'JK', 'No HP', 'Wajib Iuran', 'Terbayar', 'Sisa', 'Status']],
         body: rows.length ? rows : [['-', 'Tidak ada peserta sesuai filter', '-', '-', '-', '-', '-', '-']],
         foot: rows.length ? [['', 'TOTAL (' + list.length + ' Peserta)', '', '', money(sumDue), money(sumPaid), money(sumSisa), '']] : undefined,
@@ -1575,7 +2126,7 @@ async function generatePdfReport(type, evId) {
         headStyles: { fillColor: [18, 59, 99], fontSize: 8, fontStyle: 'bold' },
         footStyles: { fillColor: [234, 243, 255], textColor: [18, 59, 99], fontSize: 7.5, fontStyle: 'bold' },
         styles: { fontSize: 7.5, cellPadding: 2.2, overflow: 'linebreak' },
-        margin: { left: 14, right: 14 },
+        margin: { top: 14, bottom: 16, left: 14, right: 14 },
         columnStyles: {
           0: { cellWidth: 8 },
           1: { cellWidth: 42 },
@@ -1585,13 +2136,9 @@ async function generatePdfReport(type, evId) {
           5: { cellWidth: 24, halign: 'right' },
           6: { cellWidth: 24, halign: 'right' },
           7: { cellWidth: 22, halign: 'center' }
-        },
-        didDrawPage: data => {
-          pdf.setFontSize(8); pdf.setTextColor(150);
-          pdf.text('Halaman ' + data.pageNumber + ' dari ' + pageCountExp, 196, 287, { align: 'right' });
         }
       });
-      if (typeof pdf.putTotalPages === 'function') pdf.putTotalPages(pageCountExp);
+      stampPdfPageNumbers(pdf, footerLeft);
       pdf.save('Rekap-Peserta-' + slug(selectedEvent.name) + '.pdf');
     }
     toast('File PDF berhasil dibuat.');
