@@ -2,11 +2,11 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123b63">
 <title>Manajemen Iuran</title>
 <style>
-:root{--navy:#123b63;--blue:#1f6feb;--sky:#eaf3ff;--yellow:#f4c84a;--bg:#f4f7fb;--ink:#1e293b;--muted:#64748b;--line:#dce4ee;--white:#fff;--red:#b42318;--green:#137547;--shadow:0 4px 20px -2px rgba(18,59,99,0.08)}
+:root{--navy:#123b63;--blue:#1f6feb;--sky:#eaf3ff;--yellow:#f4c84a;--bg:#f4f7fb;--ink:#1e293b;--muted:#64748b;--line:#dce4ee;--white:#fff;--red:#b42318;--green:#137547;--pink:#be185d;--shadow:0 4px 20px -2px rgba(18,59,99,0.08)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif}
 button,input,select,textarea{font:inherit}
@@ -15,30 +15,33 @@ button:hover{opacity:.92;transform:translateY(-1px)}
 button:active{transform:translateY(0)}
 button.secondary{background:#e8eef6;color:var(--navy)}
 button.secondary:hover{background:#dbe5f2}
+button.success{background:#e7f8ef;color:var(--green)}
+button.success:hover{background:#d1f2e0}
 button.danger{background:#fff0ef;color:var(--red)}
 button.danger:hover{background:#ffe2e0}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+input,select,textarea{border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;background:white;color:var(--ink);outline:0;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,111,235,0.12)}
 .hidden{display:none!important}
 .app{min-height:100vh;display:flex;flex-direction:column}
 .topbar{background:linear-gradient(135deg,var(--navy),#0f2e4e);color:white;padding:14px clamp(14px,3vw,28px);display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 10px #0001}
 .brand{display:flex;gap:10px;align-items:center}
-.logo{width:38px;height:38px;border-radius:10px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 2px 8px #0002}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 2px 8px #0002;flex-shrink:0}
 .brand h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
 .brand p{margin:0;color:#d4e5f7;font-size:11px}
-.shell{max-width:1200px;width:100%;margin:0 auto;padding:18px clamp(12px,2.5vw,24px);flex:1}
+.shell{max-width:1240px;width:100%;margin:0 auto;padding:18px clamp(12px,2.5vw,24px);flex:1}
 .login-wrap{min-height:90vh;display:grid;place-items:center;padding:16px}
 .login-card{width:min(100%,400px);background:white;padding:28px 24px;border-radius:20px;box-shadow:0 12px 40px rgba(18,59,99,0.12);border:1px solid var(--line)}
 .login-card h2{margin:0 0 6px;color:var(--navy);font-size:22px}
 .login-card p{color:var(--muted);margin:0 0 20px;font-size:13px}
 .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
 .field label{font-size:12px;font-weight:700;color:#334155}
-.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;background:white;color:var(--ink);outline:0;transition:border-color .15s}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,111,235,0.12)}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px}
 .field textarea{min-height:68px;resize:vertical}
 .pwd-wrap{position:relative;display:flex;align-items:center;width:100%}
 .pwd-wrap input{padding-right:45px;width:100%}
 .pwd-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--muted);padding:6px 8px;font-size:16px;border-radius:8px;cursor:pointer;line-height:1}
-.pwd-toggle:hover{background:#f1f5f9;color:var(--navy)}
+.pwd-toggle:hover{background:#f1f5f9;color:var(--navy);transform:translateY(-50%)}
 .error{color:var(--red);font-size:12px;min-height:18px;margin-top:4px}
 .notice{padding:10px 12px;border-radius:10px;background:#fff8df;color:#735b00;font-size:12px;margin:0 0 14px;line-height:1.4;border:1px solid #f2e3a1}
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}
@@ -50,7 +53,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .pagehead h2{margin:0;color:var(--navy);font-size:22px;font-weight:800}
 .pagehead p{margin:2px 0 0;color:var(--muted);font-size:12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
 .stat{background:white;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .stat::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--blue)}
 .stat.green::before{background:var(--green)}
@@ -61,43 +64,76 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
 .panel h3{margin:0 0 12px;color:var(--navy);font-size:16px;font-weight:700}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.row .grow{flex:1;min-width:140px}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:600px;background:white}
+.row .grow{flex:1;min-width:160px}
+.filter-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.filter-bar input.grow{flex:1;min-width:180px}
+.filter-bar select{min-width:155px}
+.chip-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.chip-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:white;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 12px;text-align:left;transition:all .15s ease;font-weight:500}
+.chip-card:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
+.chip-card.active{border-color:var(--blue);background:var(--sky);box-shadow:0 0 0 2px rgba(31,111,235,0.12)}
+.chip-card.green.active{border-color:var(--green);background:#e7f8ef;box-shadow:0 0 0 2px rgba(19,117,71,0.12)}
+.chip-card.yellow.active{border-color:#d99a00;background:#fff8df;box-shadow:0 0 0 2px rgba(217,154,0,0.15)}
+.chip-card.red.active{border-color:var(--red);background:#fff0ef;box-shadow:0 0 0 2px rgba(180,35,24,0.12)}
+.chip-card .chip-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
+.chip-card .chip-num{font-size:17px;font-weight:800;color:var(--navy);line-height:1.2}
+.chip-card.green .chip-num{color:var(--green)}
+.chip-card.yellow .chip-num{color:#9a6700}
+.chip-card.red .chip-num{color:var(--red)}
+.chip-card .chip-sub{font-size:11px;color:var(--muted)}
+.gender-strip{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.gender-chip{padding:5px 10px;border-radius:99px;font-size:12px;font-weight:600;background:white;border:1.5px solid var(--line);color:#334155}
+.gender-chip:hover{background:#f1f5f9;transform:none}
+.gender-chip.active{background:var(--navy);color:white;border-color:var(--navy)}
+.gender-chip.male.active{background:#1d4ed8;border-color:#1d4ed8;color:white}
+.gender-chip.female.active{background:var(--pink);border-color:var(--pink);color:white}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:white}
+table{width:100%;border-collapse:collapse;min-width:640px;background:white}
 th,td{padding:10px 12px;border-bottom:1px solid #e8edf3;text-align:left;vertical-align:middle;font-size:13px}
-th{background:#f8fafc;color:#475569;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+th{background:#f8fafc;color:#475569;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 .empty{text-align:center;color:var(--muted);padding:24px!important}
-.pill{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 9px;background:#eaf3ff;color:#1d4e89;font-size:11px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 9px;background:#eaf3ff;color:#1d4e89;font-size:11px;font-weight:700;white-space:nowrap}
 .pill.green{background:#e7f8ef;color:var(--green)}
 .pill.red{background:#fff0ef;color:var(--red)}
 .pill.yellow{background:#fff8df;color:#735b00}
+.pill.blue{background:#eaf3ff;color:#1d4ed8}
+.pill.pink{background:#fce7f3;color:var(--pink)}
+.pill.gray{background:#f1f5f9;color:#64748b}
+.kw-badge{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;padding:1px 6px;border-radius:6px;background:#f1f5f9;color:#475569;margin-left:4px;font-weight:700}
 .small{font-size:12px;color:var(--muted)}
 .actions{display:flex;gap:4px;flex-wrap:wrap}
-.actions button{padding:6px 9px;font-size:11px;border-radius:8px}
+.actions button{padding:5px 9px;font-size:11px;border-radius:8px;white-space:nowrap}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .span2{grid-column:1/-1}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f2e4e;color:white;padding:10px 18px;border-radius:30px;box-shadow:0 10px 30px #0004;z-index:100;max-width:90vw;font-size:13px;font-weight:600;text-align:center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f2e4e;color:white;padding:10px 18px;border-radius:30px;box-shadow:0 10px 30px #0004;z-index:100;max-width:90vw;font-size:13px;font-weight:600;text-align:center}
 .modal-backdrop{position:fixed;inset:0;background:rgba(11,31,51,0.65);backdrop-filter:blur(2px);display:grid;place-items:center;padding:14px;z-index:40}
-.modal{background:white;border-radius:18px;padding:20px;width:min(100%,540px);max-height:88vh;overflow-y:auto;box-shadow:0 20px 50px #0003}
+.modal{background:white;border-radius:18px;padding:20px;width:min(100%,560px);max-height:88vh;overflow-y:auto;box-shadow:0 20px 50px #0003}
 .modal h3{margin:0 0 12px;color:var(--navy);font-size:18px}
-.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.success-box{text-align:center;padding:10px 0 6px}
+.success-icon{width:54px;height:54px;border-radius:50%;background:#e7f8ef;color:var(--green);display:grid;place-items:center;font-size:28px;font-weight:900;margin:0 auto 10px}
 .loading-overlay{position:fixed;inset:0;background:rgba(18,59,99,0.7);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;color:white;gap:12px;font-weight:600}
 .spinner{width:40px;height:40px;border:4px solid rgba(255,255,255,0.25);border-top-color:var(--yellow);border-radius:50%;animation:spin 0.75s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:768px){
  .layout{grid-template-columns:1fr}
- .sidebar{position:fixed;bottom:0;left:0;right:0;top:auto;z-index:30;border-radius:16px 16px 0 0;display:flex;justify-content:space-around;padding:8px;background:white;box-shadow:0 -4px 20px #0001;border-top:1px solid var(--line)}
+ .sidebar{position:fixed;bottom:0;left:0;right:0;top:auto;z-index:30;border-radius:16px 16px 0 0;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:white;box-shadow:0 -4px 20px #0001;border-top:1px solid var(--line)}
  .sidebar .navbtn{flex-direction:column;gap:2px;font-size:10px;padding:6px 8px;text-align:center;border-radius:8px;margin:0}
  .sidebar .navbtn span:first-child{font-size:16px}
- .shell{padding-bottom:70px}
+ .shell{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .chip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .chip-card{padding:8px 10px}
+ .chip-card .chip-num{font-size:15px}
+ .filter-bar select{flex:1;min-width:130px}
  .stat{padding:10px 12px}
  .stat .value{font-size:16px}
  .formgrid{grid-template-columns:1fr}
  .pagehead{flex-direction:column;align-items:flex-start;gap:8px}
  .pagehead .row{width:100%;justify-content:flex-start}
  .panel{padding:12px}
+ .toast{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 }
 </style>
 </head>
@@ -137,7 +173,7 @@ tr:last-child td{border-bottom:0}
   <header class="topbar">
     <div class="brand">
       <div class="logo">MI</div>
-      <div><h1>Manajemen Iuran</h1><p>Kelola kegiatan, peserta & kas</p></div>
+      <div><h1>Manajemen Iuran</h1><p>Kelola kegiatan, peserta &amp; kas</p></div>
     </div>
     <div class="row">
       <span id="userEmail" class="small" style="color:#e1edfa"></span>
@@ -182,7 +218,7 @@ tr:last-child td{border-bottom:0}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, collection, doc, getDocs, getDoc, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, collection, doc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCLptzfb11LliqVs2OxkmuBQfipphPyNZI",
@@ -197,404 +233,875 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = s => document.querySelector(s);
-const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0));
-const dateFmt = v => { if(!v) return '-'; const d = typeof v==='string' ? new Date(v+'T00:00:00') : v.toDate ? v.toDate() : new Date(v); return isNaN(d) ? '-' : d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}); };
+const money = n => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(n || 0));
+const dateFmt = v => {
+  if (!v) return '-';
+  const d = typeof v === 'string' ? new Date(v + 'T00:00:00') : v.toDate ? v.toDate() : new Date(v);
+  return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+};
 const today = () => new Date().toLocaleDateString('en-CA');
-const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const slug = s => String(s||'kegiatan').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'kegiatan';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slug = s => String(s || 'kegiatan').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kegiatan';
+const kwCode = id => 'KW-' + String(id || '').slice(-6).toUpperCase();
 
-let currentUser=null, events=[], selectedEvent=null, members=[], transactions=[], currentPage='dashboard', toastTimer;
+let currentUser = null;
+let events = [];
+let selectedEvent = null;
+let members = [];
+let transactions = [];
+let currentPage = 'dashboard';
+let toastTimer;
 
-function showLoading(msg){ $('#loadingText').textContent=msg||'Memuat data…'; $('#loadingOverlay').classList.remove('hidden'); }
-function hideLoading(){ $('#loadingOverlay').classList.add('hidden'); }
-function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add('hidden'),3200); }
-function errText(e){ console.error(e); if(e.code==='permission-denied') return 'Akses ditolak. Periksa Firestore Security Rules.'; if(e.code==='auth/invalid-credential') return 'Email atau kata sandi salah.'; return e.message || 'Terjadi kesalahan.'; }
+// Filter state (preserved across refresh within same event)
+let memberSearchQuery = '';
+let memberFilterStatus = 'all'; // 'all' | 'paid_any' | 'lunas' | 'belum_lunas' | 'cicil' | 'unpaid'
+let memberFilterGender = 'all'; // 'all' | 'L' | 'P' | 'unset'
+let txSearchQuery = '';
+let txFilterType = 'all'; // 'all' | 'payment' | 'income' | 'expense' | 'void'
 
-function eventRef(id){return doc(db,'events',id)}
-function memberCol(id){return collection(db,'events',id,'members')}
-function txCol(id){return collection(db,'events',id,'transactions')}
+function resetFilters() {
+  memberSearchQuery = '';
+  memberFilterStatus = 'all';
+  memberFilterGender = 'all';
+  txSearchQuery = '';
+  txFilterType = 'all';
+}
 
-function getBalance(list){return list.reduce((s,t)=>s+(t.status==='void'?0:(t.type==='expense'?-Number(t.amount||0):Number(t.amount||0))),0)}
-function getMemberPayments(memberId){return transactions.filter(t=>t.type==='payment'&&t.status!=='void'&&t.memberId===memberId).sort((a,b)=>(a.paymentDate||'').localeCompare(b.paymentDate||''));}
-function getPaid(memberId){return getMemberPayments(memberId).reduce((s,t)=>s+Number(t.amount||0),0);}
+function showLoading(msg) { $('#loadingText').textContent = msg || 'Memuat data…'; $('#loadingOverlay').classList.remove('hidden'); }
+function hideLoading() { $('#loadingOverlay').classList.add('hidden'); }
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+function errText(e) {
+  console.error(e);
+  if (e?.code === 'permission-denied') return 'Akses ditolak. Periksa Firestore Security Rules.';
+  if (e?.code === 'auth/invalid-credential') return 'Email atau kata sandi salah.';
+  return e?.message || 'Terjadi kesalahan.';
+}
 
-async function loadEvents(){
+function eventRef(id) { return doc(db, 'events', id); }
+function memberCol(id) { return collection(db, 'events', id, 'members'); }
+function txCol(id) { return collection(db, 'events', id, 'transactions'); }
+
+function normalizeGender(val) {
+  const s = String(val ?? '').trim().toLowerCase().replace(/[\s_-]+/g, ' ');
+  if (!s) return '';
+  if (['l', 'lk', 'laki', 'laki laki', 'male', 'm', 'pria', 'ikhwan', 'putra', 'cowok'].includes(s)) return 'L';
+  if (['p', 'pr', 'perempuan', 'female', 'f', 'wanita', 'akhwat', 'putri', 'cewek'].includes(s)) return 'P';
+  if (/^laki|^pria|^male|^ikhwan|^putra/.test(s)) return 'L';
+  if (/^peremp|^wanita|^female|^akhwat|^putri/.test(s)) return 'P';
+  return '';
+}
+function genderLabel(g) { return g === 'L' ? 'Laki-laki' : g === 'P' ? 'Perempuan' : '-'; }
+function genderPill(g) {
+  if (g === 'L') return '<span class="pill blue" title="Laki-laki">L</span>';
+  if (g === 'P') return '<span class="pill pink" title="Perempuan">P</span>';
+  return '<span class="pill gray" title="Belum diatur">-</span>';
+}
+
+function parseMoneyInput(val, fallback) {
+  if (val === '' || val === null || val === undefined) return fallback;
+  if (typeof val === 'number') return Number.isFinite(val) && val >= 0 ? Math.round(val) : fallback;
+  let s = String(val).trim();
+  if (!s) return fallback;
+  s = s.replace(/rp\.?/gi, '').replace(/\s+/g, '');
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) {
+    s = s.replace(/\./g, '').replace(',', '.');
+  } else if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) {
+    s = s.replace(/,/g, '');
+  } else {
+    s = s.replace(',', '.').replace(/[^0-9.-]/g, '');
+  }
+  const n = Number(s);
+  return Number.isFinite(n) && n >= 0 ? Math.round(n) : fallback;
+}
+
+function getBalance(list) {
+  return list.reduce((s, t) => s + (t.status === 'void' ? 0 : (t.type === 'expense' ? -Number(t.amount || 0) : Number(t.amount || 0))), 0);
+}
+function getMemberPayments(memberId) {
+  return transactions
+    .filter(t => t.type === 'payment' && t.status !== 'void' && t.memberId === memberId)
+    .sort((a, b) => (a.paymentDate || '').localeCompare(b.paymentDate || ''));
+}
+function getPaid(memberId) {
+  return getMemberPayments(memberId).reduce((s, t) => s + Number(t.amount || 0), 0);
+}
+function getMemberStats(m) {
+  const paid = getPaid(m.id);
+  const due = Number(m.requiredAmount ?? selectedEvent?.defaultFee ?? 0);
+  const sisa = Math.max(0, due - paid);
+  let status = 'unpaid';
+  if (paid >= due) status = 'lunas';
+  else if (paid > 0) status = 'cicil';
+  return { paid, due, sisa, status, isLunas: status === 'lunas' };
+}
+function statusBadgeHtml(status) {
+  if (status === 'lunas') return '<span class="pill green">LUNAS</span>';
+  if (status === 'cicil') return '<span class="pill yellow">CICILAN</span>';
+  return '<span class="pill red">BELUM BAYAR</span>';
+}
+function statusLabelText(status) {
+  if (status === 'lunas') return 'LUNAS';
+  if (status === 'cicil') return 'CICILAN';
+  return 'BELUM BAYAR';
+}
+function matchMemberStatus(stats, filter) {
+  if (filter === 'all') return true;
+  if (filter === 'lunas') return stats.status === 'lunas';
+  if (filter === 'cicil') return stats.status === 'cicil';
+  if (filter === 'unpaid') return stats.status === 'unpaid';
+  if (filter === 'belum_lunas') return stats.status !== 'lunas';
+  if (filter === 'paid_any') return stats.paid > 0 || stats.status === 'lunas';
+  return true;
+}
+function matchMemberGender(m, filter) {
+  if (filter === 'all') return true;
+  if (filter === 'L') return m.gender === 'L';
+  if (filter === 'P') return m.gender === 'P';
+  if (filter === 'unset') return m.gender !== 'L' && m.gender !== 'P';
+  return true;
+}
+function filterStatusLabel(val) {
+  return ({
+    all: 'Semua Status',
+    paid_any: 'Sudah Pernah Bayar',
+    lunas: 'Sudah Lunas',
+    belum_lunas: 'Belum Lunas (Cicil + Belum Bayar)',
+    cicil: 'Baru Cicil / Sebagian',
+    unpaid: 'Belum Bayar Sama Sekali'
+  })[val] || 'Semua Status';
+}
+function filterGenderLabel(val) {
+  return ({ all: 'Semua (L & P)', L: 'Laki-laki', P: 'Perempuan', unset: 'Belum Diatur' })[val] || 'Semua (L & P)';
+}
+function typeName(t) { return t === 'payment' ? 'Iuran Peserta' : t === 'income' ? 'Pemasukan Lain' : 'Pengeluaran'; }
+function memberName(id, tx) {
+  if (id) {
+    const live = members.find(m => m.id === id)?.name;
+    if (live) return live;
+  }
+  if (tx?.memberNameSnapshot) return tx.memberNameSnapshot;
+  return id ? '(Peserta dihapus)' : '';
+}
+
+function attachBackdropClose(root) {
+  const bd = root.querySelector('.modal-backdrop');
+  if (bd) bd.onclick = e => { if (e.target === bd) root.innerHTML = ''; };
+}
+function closeModal() { $('#modalRoot').innerHTML = ''; }
+
+async function loadEvents() {
   showLoading('Memuat daftar kegiatan…');
   try {
-    const snap=await getDocs(query(collection(db,'events'),orderBy('createdAt','desc')));
-    events=snap.docs.map(d=>({id:d.id,...d.data()}));
+    const snap = await getDocs(query(collection(db, 'events'), orderBy('createdAt', 'desc')));
+    events = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   } finally { hideLoading(); }
 }
 
-async function loadEventDetails(id){
+async function loadEventDetails(id) {
   showLoading('Memuat Rincian Kegiatan…');
   try {
-    const [mSnap,tSnap]=await Promise.all([getDocs(memberCol(id)),getDocs(query(txCol(id),orderBy('paymentDate','desc')))]);
-    members=mSnap.docs.map(d=>({id:d.id,...d.data()}));
-    transactions=tSnap.docs.map(d=>({id:d.id,...d.data()}));
-    selectedEvent=events.find(e=>e.id===id)||null;
-    if(selectedEvent){
-      const balance=Number(selectedEvent.openingBalance||0)+getBalance(transactions);
-      if(Number(selectedEvent.cachedBalance||0)!==balance || selectedEvent.memberCount!==members.length){
-        await updateDoc(eventRef(id),{cachedBalance:balance,memberCount:members.length,updatedAt:serverTimestamp()});
-        selectedEvent.cachedBalance=balance; selectedEvent.memberCount=members.length;
+    const [mSnap, tSnap] = await Promise.all([
+      getDocs(memberCol(id)),
+      getDocs(query(txCol(id), orderBy('paymentDate', 'desc')))
+    ]);
+    members = mSnap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id', { sensitivity: 'base' }));
+    transactions = tSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    selectedEvent = events.find(e => e.id === id) || null;
+    if (selectedEvent) {
+      const balance = Number(selectedEvent.openingBalance || 0) + getBalance(transactions);
+      if (Number(selectedEvent.cachedBalance || 0) !== balance || Number(selectedEvent.memberCount || 0) !== members.length) {
+        await updateDoc(eventRef(id), { cachedBalance: balance, memberCount: members.length, updatedAt: serverTimestamp() });
+        selectedEvent.cachedBalance = balance;
+        selectedEvent.memberCount = members.length;
       }
     }
   } finally { hideLoading(); }
 }
 
-async function refresh(){ await loadEvents(); if(selectedEvent&&events.some(e=>e.id===selectedEvent.id)) await loadEventDetails(selectedEvent.id); render(); }
-function setPage(page){ currentPage=page; document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page)); render(); }
-
-function pageHead(title,sub,actions){ return '<div class="pagehead"><div><h2>'+title+'</h2><p>'+(sub||'')+'</p></div><div class="row">'+(actions||'')+'</div></div>'; }
-function stat(label,value,color){ return '<div class="stat '+(color||'')+'"><div class="label">'+label+'</div><div class="value">'+value+'</div></div>'; }
-function emptyRow(cols,msg){ return '<tr><td class="empty" colspan="'+cols+'">'+msg+'</td></tr>'; }
-
-function render(){
- const root=$('#mainContent');
- if(currentPage==='dashboard'){
-   const totalBal = events.reduce((s,e)=>s+Number(e.cachedBalance||0),0);
-   const activeEv = events.filter(e=>e.status!=='archived');
-   const totalMembers = events.reduce((s,e)=>s+Number(e.memberCount||0),0);
-
-   root.innerHTML=pageHead('Dashboard','Ringkasan Pengelolaan Kegiatan & Keuangan Kas')+
-   '<div class="cards">'+
-      stat('Total Kas Tersimpan',money(totalBal),'green')+
-      stat('Kegiatan Aktif',activeEv.length+' Kegiatan','yellow')+
-      stat('Total Peserta Tercatat',totalMembers+' Peserta')+
-      stat('Semua Kegiatan',events.length+' Total')+
-    '</div>'+
-    '<div class="panel">'+
-      '<div class="row" style="justify-content:space-between;margin-bottom:12px">'+
-        '<h3 style="margin:0">Daftar Kegiatan Terbaru</h3>'+
-        '<button id="dashAddEvent">+ Kegiatan Baru</button>'+
-      '</div>'+
-      '<div class="table-wrap">'+
-        '<table>'+
-          '<thead><tr><th>Nama Kegiatan</th><th>Tanggal</th><th>Iuran / Peserta</th><th>Status</th><th>Aksi</th></tr></thead>'+
-          '<tbody>'+(events.slice(0,6).map(e=>'<tr>'+
-              '<td><b>'+esc(e.name)+'</b><div class="small">'+esc(e.description||'Tanpa deskripsi')+'</div></td>'+
-              '<td>'+dateFmt(e.startDate)+'</td>'+
-              '<td>'+money(e.defaultFee)+'</td>'+
-              '<td><span class="pill '+(e.status==='archived'?'red':'green')+'">'+(e.status==='archived'?'Arsip':'Aktif')+'</span></td>'+
-              '<td><button class="secondary" data-open-event="'+e.id+'">Buka Kas</button></td>'+
-            '</tr>').join('')||emptyRow(5,'Belum ada kegiatan. Buat kegiatan baru untuk memulai.'))+
-          '</tbody>'+
-        '</table>'+
-      '</div>'+
-    '</div>';
-   $('#dashAddEvent').onclick=()=>openEventModal();
- } else if(currentPage==='events'){
-   root.innerHTML=pageHead('Kelola Kegiatan','Daftar kegiatan iuran dan pengaturan awal.','<button id="addEventBtn">+ Tambah Kegiatan</button>')+
-   '<div class="panel">'+
-      '<div class="row">'+
-        '<input id="eventSearch" class="grow" placeholder="Cari kegiatan…">'+
-        '<select id="eventFilter"><option value="all">Semua Status</option><option value="active">Aktif</option><option value="archived">Arsip</option></select>'+
-      '</div>'+
-      '<div class="table-wrap" style="margin-top:12px">'+
-        '<table>'+
-          '<thead><tr><th>Kegiatan</th><th>Tanggal</th><th>Nominal Iuran</th><th>Status</th><th>Aksi</th></tr></thead>'+
-          '<tbody id="eventsRows"></tbody>'+
-        '</table>'+
-      '</div>'+
-    '</div>';
-   $('#addEventBtn').onclick=()=>openEventModal();
-   renderEventRows();
-   $('#eventSearch').oninput=renderEventRows;
-   $('#eventFilter').onchange=renderEventRows;
- } else if(currentPage==='finance'){
-   root.innerHTML=pageHead('Buku Kas & Peserta','Kelola iuran, pencatatan transaksi, dan daftar peserta.')+
-   '<div class="panel">'+
-      '<div class="field">'+
-        '<label>Pilih Kegiatan Iuran</label>'+
-        '<select id="financeEvent">'+
-          '<option value="">-- Pilih Kegiatan --</option>'+
-          events.map(e=>'<option value="'+e.id+'" '+(selectedEvent?.id===e.id?'selected':'')+'>'+esc(e.name)+(e.status==='archived'?' (Arsip)':'')+'</option>').join('')+
-        '</select>'+
-      '</div>'+
-      '<div id="financeDetails">'+(selectedEvent?'':'<p class="small" style="text-align:center;padding:20px;color:var(--muted)">Silakan pilih kegiatan di atas untuk menampilkan Buku Kas dan Peserta.</p>')+'</div>'+
-    '</div>';
-   $('#financeEvent').onchange=async e=>{
-     if(!e.target.value){selectedEvent=null;members=[];transactions=[];render();return;}
-     try{await loadEventDetails(e.target.value);render();}catch(ex){toast(errText(ex));}
-   };
-   if(selectedEvent) renderFinanceDetails();
- } else if(currentPage==='reports'){
-   root.innerHTML=pageHead('Laporan Keuangan PDF','Unduh Laporan BKU dan Rekapitulasi Pembayaran Peserta dalam bentuk PDF yang rapi.')+
-   '<div class="panel">'+
-      '<h3>Cetak Laporan PDF</h3>'+
-      '<div class="field"><label>Pilih Kegiatan</label>'+
-        '<select id="reportEvent"><option value="">-- Pilih Kegiatan --</option>'+events.map(e=>'<option value="'+e.id+'">'+esc(e.name)+'</option>').join('')+'</select>'+
-      '</div>'+
-      '<div class="row" style="margin-top:10px">'+
-        '<button id="pdfBkuBtn">Unduh Laporan BKU (PDF)</button>'+
-        '<button id="pdfMembersBtn" class="secondary">Unduh Rekap Peserta (PDF)</button>'+
-        '<button id="csvExportBtn" class="secondary">Ekspor Buku Kas (CSV)</button>'+
-      '</div>'+
-      '<p class="small" style="margin-top:12px;color:var(--muted)">File PDF diformat khusus dengan tata letak rapat, rapi, dan nomor halaman otomatis agar konten tidak terpotong.</p>'+
-    '</div>';
-   $('#pdfBkuBtn').onclick=()=>generatePdfReport('bku');
-   $('#pdfMembersBtn').onclick=()=>generatePdfReport('members');
-   $('#csvExportBtn').onclick=()=>exportCSV();
- }
-
- root.querySelectorAll('[data-open-event]').forEach(b=>b.onclick=async()=>{
-   try{await loadEventDetails(b.dataset.openEvent);currentPage='finance';setPage('finance');}catch(e){toast(errText(e));}
- });
+async function refresh() {
+  const prevId = selectedEvent?.id || null;
+  await loadEvents();
+  if (prevId && events.some(e => e.id === prevId)) {
+    await loadEventDetails(prevId);
+  } else if (prevId) {
+    selectedEvent = null;
+    members = [];
+    transactions = [];
+  }
+  render();
 }
 
-function renderEventRows(){
-  const body=$('#eventsRows'); if(!body)return;
-  const q=($('#eventSearch')?.value||'').toLowerCase(), f=$('#eventFilter')?.value;
-  const list=events.filter(e=>(e.name||'').toLowerCase().includes(q)&&(f==='all'||(f==='archived'?e.status==='archived':e.status!=='archived')));
-  body.innerHTML=list.map(e=>'<tr>'+
-    '<td><b>'+esc(e.name)+'</b><div class="small">'+esc(e.description||'')+'</div></td>'+
-    '<td>'+dateFmt(e.startDate)+'</td>'+
-    '<td>'+money(e.defaultFee)+'</td>'+
-    '<td><span class="pill '+(e.status==='archived'?'red':'green')+'">'+(e.status==='archived'?'Arsip':'Aktif')+'</span></td>'+
-    '<td>'+
-      '<div class="actions">'+
-        '<button data-open-event="'+e.id+'">Kelola Kas</button>'+
-        '<button class="secondary" data-edit-event="'+e.id+'">Edit</button>'+
-        '<button class="secondary" data-archive-event="'+e.id+'">'+(e.status==='archived'?'Aktifkan':'Arsipkan')+'</button>'+
-        '<button class="danger" data-delete-event="'+e.id+'">Hapus</button>'+
-      '</div>'+
-    '</td>'+
-  '</tr>').join('')||emptyRow(5,'Kegiatan tidak ditemukan.');
-
-  body.querySelectorAll('[data-open-event]').forEach(b=>b.onclick=async()=>{try{await loadEventDetails(b.dataset.openEvent);setPage('finance');}catch(e){toast(errText(e));}});
-  body.querySelectorAll('[data-edit-event]').forEach(b=>b.onclick=()=>openEventModal(events.find(e=>e.id===b.dataset.editEvent)));
-  body.querySelectorAll('[data-archive-event]').forEach(b=>b.onclick=()=>toggleArchive(b.dataset.archiveEvent));
-  body.querySelectorAll('[data-delete-event]').forEach(b=>b.onclick=()=>deleteEvent(b.dataset.deleteEvent));
+function setPage(page) {
+  currentPage = page;
+  document.querySelectorAll('.navbtn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  render();
 }
 
-function renderFinanceDetails(){
-  const root=$('#financeDetails'); if(!root||!selectedEvent)return;
-  const incoming = transactions.filter(t=>t.status!=='void'&&t.type!=='expense').reduce((s,t)=>s+Number(t.amount||0),0);
-  const expenses = transactions.filter(t=>t.status!=='void'&&t.type==='expense').reduce((s,t)=>s+Number(t.amount||0),0);
-  const balance = Number(selectedEvent.openingBalance||0) + incoming - expenses;
-  const totalDue = members.reduce((s,m)=>s+Number(m.requiredAmount??selectedEvent.defaultFee??0),0);
-  const totalPaid = transactions.filter(t=>t.status!=='void'&&t.type==='payment').reduce((s,t)=>s+Number(t.amount||0),0);
-  const arrears = Math.max(0, totalDue - totalPaid);
+function pageHead(title, sub, actions) {
+  return '<div class="pagehead"><div><h2>' + title + '</h2><p>' + (sub || '') + '</p></div><div class="row">' + (actions || '') + '</div></div>';
+}
+function stat(label, value, color) {
+  return '<div class="stat ' + (color || '') + '"><div class="label">' + label + '</div><div class="value">' + value + '</div></div>';
+}
+function emptyRow(cols, msg) {
+  return '<tr><td class="empty" colspan="' + cols + '">' + msg + '</td></tr>';
+}
 
-  root.innerHTML=
-  '<div class="cards">'+
-    stat('Saldo Kas Saat Ini',money(balance),'green')+
-    stat('Total Pemasukan',money(incoming))+
-    stat('Total Pengeluaran',money(expenses),'red')+
-    stat('Sisa Tunggakan Peserta',money(arrears),'yellow')+
-  '</div>'+
-  '<div class="row" style="justify-content:space-between;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:12px">'+
-    '<div>'+
-      '<h3 style="margin:0">'+esc(selectedEvent.name)+'</h3>'+
-      '<div class="small">'+members.length+' Peserta Terdaftar · Iuran Acuan '+money(selectedEvent.defaultFee)+'</div>'+
-    '</div>'+
-    '<div class="row">'+
-      '<button id="addMemberBtn" class="secondary">+ Peserta</button>'+
-      '<button id="uploadExcelBtn" class="secondary">Import Excel</button>'+
-      '<button id="addTxBtn">+ Transaksi Baru</button>'+
-    '</div>'+
-  '</div>'+
+function render() {
+  const root = $('#mainContent');
+  if (currentPage === 'dashboard') {
+    const totalBal = events.reduce((s, e) => s + Number(e.cachedBalance || 0), 0);
+    const activeEv = events.filter(e => e.status !== 'archived');
+    const totalMembers = events.reduce((s, e) => s + Number(e.memberCount || 0), 0);
 
-  '<div class="panel" style="background:#fafbfc">'+
-    '<div class="row" style="justify-content:space-between;margin-bottom:10px">'+
-      '<h3 style="margin:0">Daftar Peserta & Kartu Pembayaran</h3>'+
-      '<input id="memberSearch" class="grow" style="max-width:240px" placeholder="Cari nama peserta…">'+
-    '</div>'+
-    '<div class="table-wrap">'+
-      '<table>'+
-        '<thead><tr><th>Nama Peserta</th><th>Wajib Iuran</th><th>Terbayar</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead>'+
-        '<tbody id="memberRows"></tbody>'+
-      '</table>'+
-    '</div>'+
-  '</div>'+
+    root.innerHTML = pageHead('Dashboard', 'Ringkasan Pengelolaan Kegiatan & Keuangan Kas') +
+      '<div class="cards">' +
+        stat('Total Kas Tersimpan', money(totalBal), 'green') +
+        stat('Kegiatan Aktif', activeEv.length + ' Kegiatan', 'yellow') +
+        stat('Total Peserta Tercatat', totalMembers + ' Peserta') +
+        stat('Semua Kegiatan', events.length + ' Total') +
+      '</div>' +
+      '<div class="panel">' +
+        '<div class="row" style="justify-content:space-between;margin-bottom:12px">' +
+          '<h3 style="margin:0">Daftar Kegiatan Terbaru</h3>' +
+          '<button id="dashAddEvent">+ Kegiatan Baru</button>' +
+        '</div>' +
+        '<div class="table-wrap">' +
+          '<table>' +
+            '<thead><tr><th>Nama Kegiatan</th><th>Tanggal</th><th>Iuran / Peserta</th><th>Saldo Kas</th><th>Status</th><th>Aksi</th></tr></thead>' +
+            '<tbody>' + (events.slice(0, 6).map(e => '<tr>' +
+              '<td><b>' + esc(e.name) + '</b><div class="small">' + Number(e.memberCount || 0) + ' peserta · ' + esc(e.description || 'Tanpa deskripsi') + '</div></td>' +
+              '<td>' + dateFmt(e.startDate) + '</td>' +
+              '<td>' + money(e.defaultFee) + '</td>' +
+              '<td style="font-weight:700;color:var(--green)">' + money(e.cachedBalance) + '</td>' +
+              '<td><span class="pill ' + (e.status === 'archived' ? 'red' : 'green') + '">' + (e.status === 'archived' ? 'Arsip' : 'Aktif') + '</span></td>' +
+              '<td><button class="secondary" data-open-event="' + esc(e.id) + '">Buka Kas</button></td>' +
+            '</tr>').join('') || emptyRow(6, 'Belum ada kegiatan. Buat kegiatan baru untuk memulai.')) +
+            '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</div>';
+    $('#dashAddEvent').onclick = () => openEventModal();
+  } else if (currentPage === 'events') {
+    root.innerHTML = pageHead('Kelola Kegiatan', 'Daftar kegiatan iuran dan pengaturan awal.', '<button id="addEventBtn">+ Tambah Kegiatan</button>') +
+      '<div class="panel">' +
+        '<div class="row">' +
+          '<input id="eventSearch" class="grow" placeholder="Cari kegiatan…">' +
+          '<select id="eventFilter"><option value="all">Semua Status</option><option value="active">Aktif</option><option value="archived">Arsip</option></select>' +
+        '</div>' +
+        '<div class="table-wrap" style="margin-top:12px">' +
+          '<table>' +
+            '<thead><tr><th>Kegiatan</th><th>Tanggal</th><th>Nominal Iuran</th><th>Status</th><th>Aksi</th></tr></thead>' +
+            '<tbody id="eventsRows"></tbody>' +
+          '</table>' +
+        '</div>' +
+      '</div>';
+    $('#addEventBtn').onclick = () => openEventModal();
+    renderEventRows();
+    $('#eventSearch').oninput = renderEventRows;
+    $('#eventFilter').onchange = renderEventRows;
+  } else if (currentPage === 'finance') {
+    root.innerHTML = pageHead('Buku Kas & Peserta', 'Kelola iuran, pencatatan transaksi, filter status & kategori peserta.') +
+      '<div class="panel">' +
+        '<div class="field">' +
+          '<label>Pilih Kegiatan Iuran</label>' +
+          '<select id="financeEvent">' +
+            '<option value="">-- Pilih Kegiatan --</option>' +
+            events.map(e => '<option value="' + esc(e.id) + '" ' + (selectedEvent?.id === e.id ? 'selected' : '') + '>' + esc(e.name) + (e.status === 'archived' ? ' (Arsip)' : '') + '</option>').join('') +
+          '</select>' +
+        '</div>' +
+        '<div id="financeDetails">' + (selectedEvent ? '' : '<p class="small" style="text-align:center;padding:20px;color:var(--muted)">Silakan pilih kegiatan di atas untuk menampilkan Buku Kas dan Peserta.</p>') + '</div>' +
+      '</div>';
+    $('#financeEvent').onchange = async e => {
+      if (!e.target.value) { selectedEvent = null; members = []; transactions = []; resetFilters(); render(); return; }
+      try {
+        resetFilters();
+        await loadEventDetails(e.target.value);
+        render();
+      } catch (ex) { toast(errText(ex)); }
+    };
+    if (selectedEvent) renderFinanceDetails();
+  } else if (currentPage === 'reports') {
+    const preId = selectedEvent?.id || '';
+    root.innerHTML = pageHead('Laporan Keuangan PDF', 'Unduh Laporan BKU dan Rekapitulasi Pembayaran Peserta dalam bentuk PDF atau CSV yang rapi.') +
+      '<div class="panel">' +
+        '<h3>Cetak Laporan &amp; Ekspor Data</h3>' +
+        '<div class="field"><label>Pilih Kegiatan</label>' +
+          '<select id="reportEvent"><option value="">-- Pilih Kegiatan --</option>' +
+            events.map(e => '<option value="' + esc(e.id) + '" ' + (preId === e.id ? 'selected' : '') + '>' + esc(e.name) + '</option>').join('') +
+          '</select>' +
+        '</div>' +
+        '<div class="formgrid">' +
+          '<div class="field"><label>Filter Status (untuk Rekap Peserta)</label>' +
+            '<select id="reportStatusFilter">' +
+              '<option value="all">Semua Status</option>' +
+              '<option value="lunas">Sudah Lunas</option>' +
+              '<option value="belum_lunas">Belum Lunas (Cicil + Belum Bayar)</option>' +
+              '<option value="paid_any">Sudah Pernah Bayar (Lunas + Cicil)</option>' +
+              '<option value="cicil">Baru Cicil / Sebagian</option>' +
+              '<option value="unpaid">Belum Bayar Sama Sekali</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="field"><label>Filter Kategori L/P (untuk Rekap Peserta)</label>' +
+            '<select id="reportGenderFilter">' +
+              '<option value="all">Semua (L &amp; P)</option>' +
+              '<option value="L">Laki-laki</option>' +
+              '<option value="P">Perempuan</option>' +
+              '<option value="unset">Belum Diatur</option>' +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="row" style="margin-top:8px">' +
+          '<button id="pdfBkuBtn">Unduh Laporan BKU (PDF)</button>' +
+          '<button id="pdfMembersBtn" class="secondary">Unduh Rekap Peserta (PDF)</button>' +
+          '<button id="csvExportBtn" class="secondary">Ekspor Buku Kas (CSV)</button>' +
+          '<button id="csvMembersBtn" class="secondary">Ekspor Rekap Peserta (CSV)</button>' +
+        '</div>' +
+        '<p class="small" style="margin-top:12px;color:var(--muted)">File PDF diformat khusus dengan lebar kolom pas kertas A4, baris total akhir, dan nomor halaman otomatis.</p>' +
+      '</div>';
+    $('#pdfBkuBtn').onclick = () => generatePdfReport('bku');
+    $('#pdfMembersBtn').onclick = () => generatePdfReport('members');
+    $('#csvExportBtn').onclick = () => exportCSV();
+    $('#csvMembersBtn').onclick = () => exportMembersCSV();
+  }
 
-  '<div class="row" style="justify-content:space-between;margin:18px 0 10px">'+
-    '<h3 style="margin:0;color:var(--navy)">Riwayat Buku Kas</h3>'+
-    '<button class="secondary" id="pdfQuickBku">Unduh BKU PDF</button>'+
-  '</div>'+
-  '<div class="table-wrap">'+
-    '<table>'+
-      '<thead><tr><th>Tanggal</th><th>Uraian / Peserta</th><th>Jenis</th><th>Metode</th><th>Pemasukan</th><th>Pengeluaran</th><th>Aksi</th></tr></thead>'+
-      '<tbody>'+(transactions.map(t=>{
-        const isPay = t.type==='payment';
-        return '<tr>'+
-          '<td>'+dateFmt(t.paymentDate)+'</td>'+
-          '<td>'+
-            '<b>'+esc(t.note||typeName(t.type))+'</b>'+
-            (t.memberId ? '<div class="small" style="color:var(--blue)">'+esc(memberName(t.memberId))+'</div>':'')+
-            (t.status==='void'?'<span class="pill red">Dibatalkan</span>':'')+
-          '</td>'+
-          '<td>'+typeName(t.type)+'</td>'+
-          '<td>'+esc(t.method||'-')+'</td>'+
-          '<td style="color:var(--green);font-weight:600">'+(t.type!=='expense'&&t.status!=='void'?money(t.amount):'-')+'</td>'+
-          '<td style="color:var(--red);font-weight:600">'+(t.type==='expense'&&t.status!=='void'?money(t.amount):'-')+'</td>'+
-          '<td>'+
-            '<div class="actions">'+
-              (isPay && t.status!=='void' ? '<button class="secondary" data-receipt-tx="'+t.id+'">Kuitansi</button>':'')+
-              '<button class="secondary" data-edit-tx="'+t.id+'">Edit</button>'+
-              '<button class="danger" data-void-tx="'+t.id+'">'+(t.status==='void'?'Aktifkan':'Batalkan')+'</button>'+
-            '</div>'+
-          '</td>'+
-        '</tr>';
-      }).join('')||emptyRow(7,'Belum ada catatan transaksi pada kegiatan ini.'))+
-      '</tbody>'+
-    '</table>'+
-  '</div>';
+  root.querySelectorAll('[data-open-event]').forEach(b => b.onclick = async () => {
+    try {
+      resetFilters();
+      await loadEventDetails(b.dataset.openEvent);
+      setPage('finance');
+    } catch (e) { toast(errText(e)); }
+  });
+}
 
-  $('#addMemberBtn').onclick=()=>openMemberModal();
-  $('#uploadExcelBtn').onclick=()=>openExcelImportModal();
-  $('#addTxBtn').onclick=()=>openTransactionModal();
-  $('#pdfQuickBku').onclick=()=>generatePdfReport('bku',selectedEvent.id);
-  $('#memberSearch').oninput=renderMemberRows;
+function renderEventRows() {
+  const body = $('#eventsRows'); if (!body) return;
+  const q = ($('#eventSearch')?.value || '').toLowerCase();
+  const f = $('#eventFilter')?.value;
+  const list = events.filter(e => (e.name || '').toLowerCase().includes(q) && (f === 'all' || (f === 'archived' ? e.status === 'archived' : e.status !== 'archived')));
+  body.innerHTML = list.map(e => '<tr>' +
+    '<td><b>' + esc(e.name) + '</b><div class="small">' + esc(e.description || '') + '</div></td>' +
+    '<td>' + dateFmt(e.startDate) + '</td>' +
+    '<td>' + money(e.defaultFee) + '</td>' +
+    '<td><span class="pill ' + (e.status === 'archived' ? 'red' : 'green') + '">' + (e.status === 'archived' ? 'Arsip' : 'Aktif') + '</span></td>' +
+    '<td>' +
+      '<div class="actions">' +
+        '<button data-open-event="' + esc(e.id) + '">Kelola Kas</button>' +
+        '<button class="secondary" data-edit-event="' + esc(e.id) + '">Edit</button>' +
+        '<button class="secondary" data-archive-event="' + esc(e.id) + '">' + (e.status === 'archived' ? 'Aktifkan' : 'Arsipkan') + '</button>' +
+        '<button class="danger" data-delete-event="' + esc(e.id) + '">Hapus</button>' +
+      '</div>' +
+    '</td>' +
+  '</tr>').join('') || emptyRow(5, 'Kegiatan tidak ditemukan.');
 
-  root.querySelectorAll('[data-receipt-tx]').forEach(b=>b.onclick=()=>downloadSingleTxReceipt(b.getAttribute('data-receipt-tx')));
-  root.querySelectorAll('[data-edit-tx]').forEach(b=>b.onclick=()=>openTransactionModal(transactions.find(t=>t.id===b.getAttribute('data-edit-tx'))));
-  root.querySelectorAll('[data-void-tx]').forEach(b=>b.onclick=()=>toggleVoidTx(b.getAttribute('data-void-tx')));
+  body.querySelectorAll('[data-open-event]').forEach(b => b.onclick = async () => {
+    try { resetFilters(); await loadEventDetails(b.dataset.openEvent); setPage('finance'); } catch (e) { toast(errText(e)); }
+  });
+  body.querySelectorAll('[data-edit-event]').forEach(b => b.onclick = () => openEventModal(events.find(e => e.id === b.dataset.editEvent)));
+  body.querySelectorAll('[data-archive-event]').forEach(b => b.onclick = () => toggleArchive(b.dataset.archiveEvent));
+  body.querySelectorAll('[data-delete-event]').forEach(b => b.onclick = () => deleteEvent(b.dataset.deleteEvent));
+}
+
+function renderFinanceDetails() {
+  const root = $('#financeDetails'); if (!root || !selectedEvent) return;
+  const incoming = transactions.filter(t => t.status !== 'void' && t.type !== 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+  const expenses = transactions.filter(t => t.status !== 'void' && t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+  const balance = Number(selectedEvent.openingBalance || 0) + incoming - expenses;
+  const arrears = members.reduce((s, m) => s + getMemberStats(m).sisa, 0);
+
+  const maleCount = members.filter(m => m.gender === 'L').length;
+  const femaleCount = members.filter(m => m.gender === 'P').length;
+  const genderSub = (maleCount || femaleCount) ? ' · ' + maleCount + ' L / ' + femaleCount + ' P' : '';
+
+  root.innerHTML =
+    '<div class="cards">' +
+      stat('Saldo Kas Saat Ini', money(balance), 'green') +
+      stat('Total Pemasukan', money(incoming)) +
+      stat('Total Pengeluaran', money(expenses), 'red') +
+      stat('Sisa Tunggakan Peserta', money(arrears), 'yellow') +
+    '</div>' +
+    '<div class="row" style="justify-content:space-between;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:12px">' +
+      '<div>' +
+        '<h3 style="margin:0">' + esc(selectedEvent.name) + '</h3>' +
+        '<div class="small">' + members.length + ' Peserta Terdaftar' + genderSub + ' · Iuran Acuan ' + money(selectedEvent.defaultFee) + '</div>' +
+      '</div>' +
+      '<div class="row">' +
+        '<button id="addMemberBtn" class="secondary">+ Peserta</button>' +
+        '<button id="uploadExcelBtn" class="secondary">Import Excel</button>' +
+        '<button id="addTxBtn">+ Transaksi Baru</button>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="panel" style="background:#fafbfc">' +
+      '<div class="row" style="justify-content:space-between;margin-bottom:10px">' +
+        '<h3 style="margin:0">Daftar Peserta &amp; Kartu Pembayaran</h3>' +
+        '<span id="memberFilterInfo" class="small" style="font-weight:600"></span>' +
+      '</div>' +
+      '<div id="memberSummaryStrip"></div>' +
+      '<div class="filter-bar">' +
+        '<input id="memberSearch" class="grow" placeholder="Cari nama atau no. HP peserta…" value="' + esc(memberSearchQuery) + '">' +
+        '<select id="memberStatusFilter" title="Filter Status Pembayaran">' +
+          '<option value="all" ' + (memberFilterStatus === 'all' ? 'selected' : '') + '>Semua Status</option>' +
+          '<option value="lunas" ' + (memberFilterStatus === 'lunas' ? 'selected' : '') + '>Sudah Lunas</option>' +
+          '<option value="belum_lunas" ' + (memberFilterStatus === 'belum_lunas' ? 'selected' : '') + '>Belum Lunas (Cicil + 0)</option>' +
+          '<option value="paid_any" ' + (memberFilterStatus === 'paid_any' ? 'selected' : '') + '>Sudah Pernah Bayar</option>' +
+          '<option value="cicil" ' + (memberFilterStatus === 'cicil' ? 'selected' : '') + '>Baru Cicil / Sebagian</option>' +
+          '<option value="unpaid" ' + (memberFilterStatus === 'unpaid' ? 'selected' : '') + '>Belum Bayar (Rp 0)</option>' +
+        '</select>' +
+        '<select id="memberGenderFilter" title="Filter Jenis Kelamin">' +
+          '<option value="all" ' + (memberFilterGender === 'all' ? 'selected' : '') + '>Semua (L &amp; P)</option>' +
+          '<option value="L" ' + (memberFilterGender === 'L' ? 'selected' : '') + '>Laki-laki (L)</option>' +
+          '<option value="P" ' + (memberFilterGender === 'P' ? 'selected' : '') + '>Perempuan (P)</option>' +
+          '<option value="unset" ' + (memberFilterGender === 'unset' ? 'selected' : '') + '>Belum Diatur</option>' +
+        '</select>' +
+        '<button type="button" id="resetMemberFilterBtn" class="secondary hidden" style="padding:8px 11px;font-size:12px">Reset</button>' +
+      '</div>' +
+      '<div class="table-wrap">' +
+        '<table>' +
+          '<thead><tr><th>Nama Peserta</th><th>JK</th><th>Wajib Iuran</th><th>Terbayar</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead>' +
+          '<tbody id="memberRows"></tbody>' +
+        '</table>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="row" style="justify-content:space-between;margin:18px 0 10px">' +
+      '<div class="row" style="gap:10px">' +
+        '<h3 style="margin:0;color:var(--navy)">Riwayat Buku Kas</h3>' +
+        '<span id="txCountInfo" class="small"></span>' +
+      '</div>' +
+      '<button class="secondary" id="pdfQuickBku">Unduh BKU PDF</button>' +
+    '</div>' +
+    '<div class="filter-bar">' +
+      '<input id="txSearch" class="grow" placeholder="Cari uraian, nama peserta, metode, atau no. kuitansi (KW-…)…" value="' + esc(txSearchQuery) + '">' +
+      '<select id="txTypeFilter" title="Filter Jenis Transaksi">' +
+        '<option value="all" ' + (txFilterType === 'all' ? 'selected' : '') + '>Semua Transaksi</option>' +
+        '<option value="payment" ' + (txFilterType === 'payment' ? 'selected' : '') + '>Iuran Peserta</option>' +
+        '<option value="income" ' + (txFilterType === 'income' ? 'selected' : '') + '>Pemasukan Lain</option>' +
+        '<option value="expense" ' + (txFilterType === 'expense' ? 'selected' : '') + '>Pengeluaran</option>' +
+        '<option value="void" ' + (txFilterType === 'void' ? 'selected' : '') + '>Dibatalkan (Void)</option>' +
+      '</select>' +
+    '</div>' +
+    '<div class="table-wrap">' +
+      '<table>' +
+        '<thead><tr><th>Tanggal</th><th>Uraian / Peserta</th><th>Jenis</th><th>Metode</th><th>Pemasukan</th><th>Pengeluaran</th><th>Aksi</th></tr></thead>' +
+        '<tbody id="txRows"></tbody>' +
+      '</table>' +
+    '</div>';
+
+  $('#addMemberBtn').onclick = () => openMemberModal();
+  $('#uploadExcelBtn').onclick = () => openExcelImportModal();
+  $('#addTxBtn').onclick = () => openTransactionModal();
+  $('#pdfQuickBku').onclick = () => generatePdfReport('bku', selectedEvent.id);
+
+  $('#memberSearch').oninput = e => { memberSearchQuery = e.target.value; renderMemberRows(); };
+  $('#memberStatusFilter').onchange = e => { memberFilterStatus = e.target.value; renderMemberRows(); };
+  $('#memberGenderFilter').onchange = e => { memberFilterGender = e.target.value; renderMemberRows(); };
+  $('#resetMemberFilterBtn').onclick = () => {
+    memberSearchQuery = '';
+    memberFilterStatus = 'all';
+    memberFilterGender = 'all';
+    $('#memberSearch').value = '';
+    $('#memberStatusFilter').value = 'all';
+    $('#memberGenderFilter').value = 'all';
+    renderMemberRows();
+  };
+
+  $('#txSearch').oninput = e => { txSearchQuery = e.target.value; renderTransactionRows(); };
+  $('#txTypeFilter').onchange = e => { txFilterType = e.target.value; renderTransactionRows(); };
 
   renderMemberRows();
+  renderTransactionRows();
 }
 
-function typeName(t){return t==='payment'?'Iuran Peserta':t==='income'?'Pemasukan Lain':'Pengeluaran'}
-function memberName(id){return members.find(m=>m.id===id)?.name||''}
+function renderMemberRows() {
+  const body = $('#memberRows'); if (!body) return;
 
-function renderMemberRows(){
-  const body=$('#memberRows'); if(!body)return;
-  const q=($('#memberSearch')?.value||'').toLowerCase();
-  const filtered = members.filter(m=>m.name.toLowerCase().includes(q));
+  // Summary counts based on gender filter (or all) so clicking L/P shows accurate L/P payment breakdown
+  const allStats = members.map(m => ({ m, st: getMemberStats(m) }));
+  const totalAll = allStats.length;
+  const scopedForStatus = allStats.filter(x => matchMemberGender(x.m, memberFilterGender));
+  const lunasCount = scopedForStatus.filter(x => x.st.status === 'lunas').length;
+  const cicilCount = scopedForStatus.filter(x => x.st.status === 'cicil').length;
+  const unpaidCount = scopedForStatus.filter(x => x.st.status === 'unpaid').length;
+  const belumLunasCount = cicilCount + unpaidCount;
+  const paidTotalAmt = scopedForStatus.reduce((s, x) => s + x.st.paid, 0);
+  const unpaidSisaAmt = scopedForStatus.reduce((s, x) => s + x.st.sisa, 0);
 
-  body.innerHTML=filtered.map(m=>{
-    const paid=getPaid(m.id);
-    const due=Number(m.requiredAmount??selectedEvent.defaultFee??0);
-    const sisa=Math.max(0,due-paid);
-    const isLunas = paid >= due;
+  const lList = allStats.filter(x => x.m.gender === 'L');
+  const pList = allStats.filter(x => x.m.gender === 'P');
+  const uList = allStats.filter(x => x.m.gender !== 'L' && x.m.gender !== 'P');
+  const lLunas = lList.filter(x => x.st.isLunas).length;
+  const pLunas = pList.filter(x => x.st.isLunas).length;
 
-    return '<tr>'+
-      '<td><b>'+esc(m.name)+'</b><div class="small">'+esc(m.phone||'-')+'</div></td>'+
-      '<td>'+money(due)+'</td>'+
-      '<td style="color:var(--green);font-weight:600">'+money(paid)+'</td>'+
-      '<td style="color:'+(sisa>0?'var(--red)':'var(--muted)')+'">'+money(sisa)+'</td>'+
-      '<td><span class="pill '+(isLunas?'green':'yellow')+'">'+(isLunas?'LUNAS':'BELUM LUNAS')+'</span></td>'+
-      '<td>'+
-        '<div class="actions">'+
-          '<button data-pay-member="'+m.id+'">Bayar</button>'+
-          '<button class="secondary" data-card-member="'+m.id+'">Riwayat</button>'+
-          '<button class="secondary" data-edit-member="'+m.id+'">Edit</button>'+
-          '<button class="danger" data-del-member="'+m.id+'">Hapus</button>'+
-        '</div>'+
-      '</td>'+
+  const strip = $('#memberSummaryStrip');
+  if (strip) {
+    const scopeHint = memberFilterGender === 'L' ? ' (Laki-laki)' : memberFilterGender === 'P' ? ' (Perempuan)' : memberFilterGender === 'unset' ? ' (Belum Diatur)' : '';
+    strip.innerHTML =
+      '<div class="chip-grid">' +
+        '<button type="button" class="chip-card ' + (memberFilterStatus === 'all' ? 'active' : '') + '" data-quick-status="all">' +
+          '<span class="chip-label">Total Peserta' + scopeHint + '</span>' +
+          '<span class="chip-num">' + scopedForStatus.length + ' org</span>' +
+          '<span class="chip-sub">' + (lunasCount + cicilCount) + ' sudah masuk bayar</span>' +
+        '</button>' +
+        '<button type="button" class="chip-card green ' + (memberFilterStatus === 'lunas' ? 'active' : '') + '" data-quick-status="lunas">' +
+          '<span class="chip-label">Sudah Lunas</span>' +
+          '<span class="chip-num">' + lunasCount + ' org</span>' +
+          '<span class="chip-sub">Masuk: ' + money(paidTotalAmt) + '</span>' +
+        '</button>' +
+        '<button type="button" class="chip-card yellow ' + (memberFilterStatus === 'belum_lunas' ? 'active' : '') + '" data-quick-status="belum_lunas">' +
+          '<span class="chip-label">Belum Lunas</span>' +
+          '<span class="chip-num">' + belumLunasCount + ' org</span>' +
+          '<span class="chip-sub">' + cicilCount + ' cicil · ' + unpaidCount + ' belum bayar</span>' +
+        '</button>' +
+        '<button type="button" class="chip-card red ' + (memberFilterStatus === 'unpaid' ? 'active' : '') + '" data-quick-status="unpaid">' +
+          '<span class="chip-label">Belum Bayar (Rp 0)</span>' +
+          '<span class="chip-num">' + unpaidCount + ' org</span>' +
+          '<span class="chip-sub">Sisa total: ' + money(unpaidSisaAmt) + '</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="gender-strip">' +
+        '<span class="small" style="font-weight:700;margin-right:2px">Kategori:</span>' +
+        '<button type="button" class="gender-chip ' + (memberFilterGender === 'all' ? 'active' : '') + '" data-quick-gender="all">Semua (' + totalAll + ')</button>' +
+        '<button type="button" class="gender-chip male ' + (memberFilterGender === 'L' ? 'active' : '') + '" data-quick-gender="L">Laki-laki: ' + lList.length + ' (' + lLunas + ' Lunas)</button>' +
+        '<button type="button" class="gender-chip female ' + (memberFilterGender === 'P' ? 'active' : '') + '" data-quick-gender="P">Perempuan: ' + pList.length + ' (' + pLunas + ' Lunas)</button>' +
+        (uList.length > 0 ? '<button type="button" class="gender-chip ' + (memberFilterGender === 'unset' ? 'active' : '') + '" data-quick-gender="unset">Belum Diatur: ' + uList.length + '</button>' : '') +
+      '</div>';
+
+    strip.querySelectorAll('[data-quick-status]').forEach(btn => btn.onclick = () => {
+      const next = btn.getAttribute('data-quick-status');
+      memberFilterStatus = (memberFilterStatus === next && next !== 'all') ? 'all' : next;
+      const sel = $('#memberStatusFilter');
+      if (sel) sel.value = memberFilterStatus;
+      renderMemberRows();
+    });
+    strip.querySelectorAll('[data-quick-gender]').forEach(btn => btn.onclick = () => {
+      const next = btn.getAttribute('data-quick-gender');
+      memberFilterGender = (memberFilterGender === next && next !== 'all') ? 'all' : next;
+      const sel = $('#memberGenderFilter');
+      if (sel) sel.value = memberFilterGender;
+      renderMemberRows();
+    });
+  }
+
+  const q = memberSearchQuery.toLowerCase().trim();
+  const filtered = allStats.filter(({ m, st }) => {
+    const matchText = !q || (m.name || '').toLowerCase().includes(q) || (m.phone || '').toLowerCase().includes(q);
+    return matchText && matchMemberStatus(st, memberFilterStatus) && matchMemberGender(m, memberFilterGender);
+  });
+
+  const info = $('#memberFilterInfo');
+  if (info) {
+    info.textContent = filtered.length === totalAll
+      ? totalAll + ' peserta'
+      : 'Menampilkan ' + filtered.length + ' dari ' + totalAll + ' peserta';
+  }
+  const resetBtn = $('#resetMemberFilterBtn');
+  if (resetBtn) {
+    const hasFilter = !!q || memberFilterStatus !== 'all' || memberFilterGender !== 'all';
+    resetBtn.classList.toggle('hidden', !hasFilter);
+  }
+
+  body.innerHTML = filtered.map(({ m, st }) => {
+    const payList = getMemberPayments(m.id);
+    const hasPay = payList.length > 0;
+    return '<tr>' +
+      '<td><b>' + esc(m.name) + '</b><div class="small">' + esc(m.phone || '-') + '</div></td>' +
+      '<td>' + genderPill(m.gender) + '</td>' +
+      '<td>' + money(st.due) + '</td>' +
+      '<td style="color:var(--green);font-weight:600">' + money(st.paid) + '</td>' +
+      '<td style="color:' + (st.sisa > 0 ? 'var(--red)' : 'var(--muted)') + '">' + money(st.sisa) + '</td>' +
+      '<td>' + statusBadgeHtml(st.status) + '</td>' +
+      '<td>' +
+        '<div class="actions">' +
+          '<button data-pay-member="' + esc(m.id) + '">Bayar</button>' +
+          (hasPay ? '<button class="success" data-quick-receipt="' + esc(m.id) + '" title="Download kuitansi langsung">Kuitansi' + (payList.length > 1 ? ' (' + payList.length + ')' : '') + '</button>' : '') +
+          '<button class="secondary" data-card-member="' + esc(m.id) + '">Riwayat</button>' +
+          '<button class="secondary" data-edit-member="' + esc(m.id) + '">Edit</button>' +
+          '<button class="danger" data-del-member="' + esc(m.id) + '">Hapus</button>' +
+        '</div>' +
+      '</td>' +
     '</tr>';
-  }).join('')||emptyRow(6,'Peserta tidak ditemukan.');
+  }).join('') || emptyRow(7, totalAll === 0 ? 'Belum ada peserta. Tambah peserta atau import Excel.' : 'Tidak ada peserta yang cocok dengan filter.');
 
-  body.querySelectorAll('[data-pay-member]').forEach(b=>b.onclick=()=>openTransactionModal(null,b.getAttribute('data-pay-member')));
-  body.querySelectorAll('[data-card-member]').forEach(b=>b.onclick=()=>openMemberCardModal(b.getAttribute('data-card-member')));
-  body.querySelectorAll('[data-edit-member]').forEach(b=>b.onclick=()=>openMemberModal(members.find(m=>m.id===b.getAttribute('data-edit-member'))));
-  body.querySelectorAll('[data-del-member]').forEach(b=>b.onclick=()=>deleteMember(b.getAttribute('data-del-member')));
+  body.querySelectorAll('[data-pay-member]').forEach(b => b.onclick = () => openTransactionModal(null, b.getAttribute('data-pay-member')));
+  body.querySelectorAll('[data-quick-receipt]').forEach(b => b.onclick = () => handleQuickReceipt(b.getAttribute('data-quick-receipt')));
+  body.querySelectorAll('[data-card-member]').forEach(b => b.onclick = () => openMemberCardModal(b.getAttribute('data-card-member')));
+  body.querySelectorAll('[data-edit-member]').forEach(b => b.onclick = () => openMemberModal(members.find(m => m.id === b.getAttribute('data-edit-member'))));
+  body.querySelectorAll('[data-del-member]').forEach(b => b.onclick = () => deleteMember(b.getAttribute('data-del-member')));
 }
 
-function openModal(title,bodyHtml,onSave,saveLabel='Simpan'){
-  const root=$('#modalRoot');
-  root.innerHTML='<div class="modal-backdrop"><div class="modal"><h3>'+title+'</h3><form id="modalForm">'+bodyHtml+'<div id="modalError" class="error"></div><div class="modal-foot"><button type="button" class="secondary" id="modalCancel">Batal</button><button type="submit">'+saveLabel+'</button></div></form></div></div>';
-  root.querySelector('#modalCancel').onclick=()=>root.innerHTML='';
-  root.querySelector('.modal-backdrop').onclick=e=>{if(e.target.classList.contains('modal-backdrop'))root.innerHTML='';};
-  root.querySelector('#modalForm').onsubmit=async e=>{
+function handleQuickReceipt(memberId) {
+  const payList = getMemberPayments(memberId);
+  if (payList.length === 0) { toast('Peserta ini belum memiliki pembayaran aktif.'); return; }
+  if (payList.length === 1) {
+    downloadSingleTxReceipt(payList[0].id);
+    return;
+  }
+  openQuickReceiptModal(memberId, payList);
+}
+
+function openQuickReceiptModal(memberId, payList) {
+  const m = members.find(x => x.id === memberId);
+  const latest = payList[payList.length - 1];
+  const root = $('#modalRoot');
+  root.innerHTML = '<div class="modal-backdrop"><div class="modal" style="width:min(100%,480px)">' +
+    '<h3>Unduh Kuitansi: ' + esc(m?.name || 'Peserta') + '</h3>' +
+    '<p class="small" style="margin:0 0 12px">Terdapat <b>' + payList.length + ' pembayaran</b> aktif. Pilih kuitansi yang ingin diunduh:</p>' +
+    '<button type="button" style="width:100%;margin-bottom:12px" id="dlLatestReceiptBtn">⬇ Unduh Kuitansi Terbaru (Ke-' + payList.length + ' · ' + money(latest.amount) + ')</button>' +
+    '<div class="table-wrap">' +
+      '<table style="min-width:100%">' +
+        '<thead><tr><th>Ke-</th><th>Tanggal</th><th>Nominal</th><th>Aksi</th></tr></thead>' +
+        '<tbody>' + payList.map((t, idx) => '<tr>' +
+          '<td><b>#' + (idx + 1) + '</b></td>' +
+          '<td>' + dateFmt(t.paymentDate) + '</td>' +
+          '<td style="font-weight:700;color:var(--green)">' + money(t.amount) + '</td>' +
+          '<td><button type="button" class="success" style="padding:4px 9px;font-size:11px" data-qr-dl="' + esc(t.id) + '">Unduh</button></td>' +
+        '</tr>').join('') + '</tbody>' +
+      '</table>' +
+    '</div>' +
+    '<div class="modal-foot" style="justify-content:space-between">' +
+      '<button type="button" class="secondary" id="openFullCardFromQr">Lihat Kartu Lengkap</button>' +
+      '<button type="button" class="secondary" id="closeModal">Tutup</button>' +
+    '</div>' +
+  '</div></div>';
+
+  attachBackdropClose(root);
+  root.querySelector('#closeModal').onclick = closeModal;
+  root.querySelector('#dlLatestReceiptBtn').onclick = () => downloadSingleTxReceipt(latest.id);
+  root.querySelector('#openFullCardFromQr').onclick = () => openMemberCardModal(memberId);
+  root.querySelectorAll('[data-qr-dl]').forEach(b => b.onclick = () => downloadSingleTxReceipt(b.getAttribute('data-qr-dl')));
+}
+
+function renderTransactionRows() {
+  const body = $('#txRows'); if (!body) return;
+  const q = txSearchQuery.toLowerCase().trim();
+  const filtered = transactions.filter(t => {
+    if (txFilterType === 'void' && t.status !== 'void') return false;
+    if (txFilterType !== 'all' && txFilterType !== 'void' && (t.type !== txFilterType || t.status === 'void')) return false;
+    if (!q) return true;
+    const mName = memberName(t.memberId, t).toLowerCase();
+    const code = kwCode(t.id).toLowerCase();
+    return (t.note || '').toLowerCase().includes(q)
+      || mName.includes(q)
+      || (t.method || '').toLowerCase().includes(q)
+      || (t.reference || '').toLowerCase().includes(q)
+      || code.includes(q);
+  });
+
+  const info = $('#txCountInfo');
+  if (info) {
+    info.textContent = filtered.length === transactions.length
+      ? transactions.length + ' transaksi'
+      : 'Menampilkan ' + filtered.length + ' dari ' + transactions.length;
+  }
+
+  body.innerHTML = filtered.map(t => {
+    const isPay = t.type === 'payment';
+    const displayMember = t.memberId || t.memberNameSnapshot ? memberName(t.memberId, t) : '';
+    return '<tr>' +
+      '<td>' + dateFmt(t.paymentDate) + '</td>' +
+      '<td>' +
+        '<b>' + esc(t.note || typeName(t.type)) + '</b>' +
+        (isPay ? '<span class="kw-badge">' + kwCode(t.id) + '</span>' : '') +
+        (displayMember ? '<div class="small" style="color:var(--blue)">' + esc(displayMember) + '</div>' : '') +
+        (t.status === 'void' ? '<span class="pill red">Dibatalkan</span>' : '') +
+      '</td>' +
+      '<td>' + typeName(t.type) + '</td>' +
+      '<td>' + esc(t.method || '-') + '</td>' +
+      '<td style="color:var(--green);font-weight:600">' + (t.type !== 'expense' && t.status !== 'void' ? money(t.amount) : '-') + '</td>' +
+      '<td style="color:var(--red);font-weight:600">' + (t.type === 'expense' && t.status !== 'void' ? money(t.amount) : '-') + '</td>' +
+      '<td>' +
+        '<div class="actions">' +
+          (isPay && t.status !== 'void' ? '<button class="success" data-receipt-tx="' + esc(t.id) + '">Kuitansi</button>' : '') +
+          '<button class="secondary" data-edit-tx="' + esc(t.id) + '">Edit</button>' +
+          '<button class="danger" data-void-tx="' + esc(t.id) + '">' + (t.status === 'void' ? 'Aktifkan' : 'Batalkan') + '</button>' +
+        '</div>' +
+      '</td>' +
+    '</tr>';
+  }).join('') || emptyRow(7, transactions.length === 0 ? 'Belum ada catatan transaksi pada kegiatan ini.' : 'Tidak ada transaksi yang cocok dengan pencarian/filter.');
+
+  body.querySelectorAll('[data-receipt-tx]').forEach(b => b.onclick = () => downloadSingleTxReceipt(b.getAttribute('data-receipt-tx')));
+  body.querySelectorAll('[data-edit-tx]').forEach(b => b.onclick = () => openTransactionModal(transactions.find(t => t.id === b.getAttribute('data-edit-tx'))));
+  body.querySelectorAll('[data-void-tx]').forEach(b => b.onclick = () => toggleVoidTx(b.getAttribute('data-void-tx')));
+}
+
+function openModal(title, bodyHtml, onSave, saveLabel = 'Simpan') {
+  const root = $('#modalRoot');
+  root.innerHTML = '<div class="modal-backdrop"><div class="modal"><h3>' + title + '</h3><form id="modalForm">' + bodyHtml + '<div id="modalError" class="error"></div><div class="modal-foot"><button type="button" class="secondary" id="modalCancel">Batal</button><button type="submit">' + saveLabel + '</button></div></form></div></div>';
+  root.querySelector('#modalCancel').onclick = closeModal;
+  attachBackdropClose(root);
+  root.querySelector('#modalForm').onsubmit = async e => {
     e.preventDefault();
-    const btn=root.querySelector('button[type=submit]');
-    btn.disabled=true;
+    const btn = root.querySelector('button[type=submit]');
+    btn.disabled = true;
     showLoading('Menyimpan data…');
-    try{ await onSave(new FormData(e.target)); root.innerHTML=''; }
-    catch(ex){ root.querySelector('#modalError').textContent=errText(ex); btn.disabled=false; }
-    finally{ hideLoading(); }
+    try {
+      const keepOpen = await onSave(new FormData(e.target));
+      if (!keepOpen) closeModal();
+    } catch (ex) {
+      const errEl = root.querySelector('#modalError');
+      if (errEl) errEl.textContent = errText(ex);
+      btn.disabled = false;
+    } finally { hideLoading(); }
   };
 }
 
-function openEventModal(ev=null){
-  openModal(ev?'Edit Kegiatan':'Tambah Kegiatan Baru',
-    '<div class="field"><label>Nama Kegiatan *</label><input name="name" required value="'+esc(ev?.name||'')+'" placeholder="Contoh: Rihlah Santri 2026"></div>'+
-    '<div class="field"><label>Deskripsi Keterangan</label><textarea name="description" placeholder="Catatan singkat kegiatan">'+esc(ev?.description||'')+'</textarea></div>'+
-    '<div class="formgrid">'+
-      '<div class="field"><label>Tanggal Kegiatan</label><input name="startDate" type="date" value="'+esc(ev?.startDate||today())+'"></div>'+
-      '<div class="field"><label>Batas Waktu Pembayaran</label><input name="dueDate" type="date" value="'+esc(ev?.dueDate||'')+'"></div>'+
-      '<div class="field"><label>Iuran Standar per Peserta (Rp)</label><input name="defaultFee" type="number" min="0" step="1000" required value="'+Number(ev?.defaultFee||0)+'"></div>'+
-      '<div class="field"><label>Saldo Awal Kas (Rp)</label><input name="openingBalance" type="number" min="0" step="1000" value="'+Number(ev?.openingBalance||0)+'"></div>'+
+function openEventModal(ev = null) {
+  openModal(ev ? 'Edit Kegiatan' : 'Tambah Kegiatan Baru',
+    '<div class="field"><label>Nama Kegiatan *</label><input name="name" required value="' + esc(ev?.name || '') + '" placeholder="Contoh: Rihlah Santri 2026"></div>' +
+    '<div class="field"><label>Deskripsi Keterangan</label><textarea name="description" placeholder="Catatan singkat kegiatan">' + esc(ev?.description || '') + '</textarea></div>' +
+    '<div class="formgrid">' +
+      '<div class="field"><label>Tanggal Kegiatan</label><input name="startDate" type="date" value="' + esc(ev?.startDate || today()) + '"></div>' +
+      '<div class="field"><label>Batas Waktu Pembayaran</label><input name="dueDate" type="date" value="' + esc(ev?.dueDate || '') + '"></div>' +
+      '<div class="field"><label>Iuran Standar per Peserta (Rp)</label><input name="defaultFee" type="number" min="0" step="1" required value="' + Number(ev?.defaultFee || 0) + '"></div>' +
+      '<div class="field"><label>Saldo Awal Kas (Rp)</label><input name="openingBalance" type="number" min="0" step="1" value="' + Number(ev?.openingBalance || 0) + '"></div>' +
     '</div>',
-    async f=>{
-      const data={name:f.get('name').trim(),description:f.get('description').trim(),startDate:f.get('startDate')||'',dueDate:f.get('dueDate')||'',defaultFee:Number(f.get('defaultFee')||0),openingBalance:Number(f.get('openingBalance')||0),updatedAt:serverTimestamp()};
-      if(!data.name)throw Error('Nama kegiatan wajib diisi.');
-      if(ev) await updateDoc(eventRef(ev.id),data);
-      else await addDoc(collection(db,'events'),{...data,status:'active',memberCount:0,cachedBalance:data.openingBalance,createdAt:serverTimestamp(),createdBy:currentUser.uid});
-      await refresh(); toast(ev?'Kegiatan diperbarui.':'Kegiatan baru dibuat.');
+    async f => {
+      const data = {
+        name: f.get('name').trim(),
+        description: f.get('description').trim(),
+        startDate: f.get('startDate') || '',
+        dueDate: f.get('dueDate') || '',
+        defaultFee: Number(f.get('defaultFee') || 0),
+        openingBalance: Number(f.get('openingBalance') || 0),
+        updatedAt: serverTimestamp()
+      };
+      if (!data.name) throw Error('Nama kegiatan wajib diisi.');
+      if (ev) {
+        if (selectedEvent?.id === ev.id) {
+          data.cachedBalance = data.openingBalance + getBalance(transactions);
+        } else {
+          const delta = data.openingBalance - Number(ev.openingBalance || 0);
+          data.cachedBalance = Number(ev.cachedBalance ?? ev.openingBalance ?? 0) + delta;
+        }
+        await updateDoc(eventRef(ev.id), data);
+      } else {
+        await addDoc(collection(db, 'events'), {
+          ...data,
+          status: 'active',
+          memberCount: 0,
+          cachedBalance: data.openingBalance,
+          createdAt: serverTimestamp(),
+          createdBy: currentUser.uid
+        });
+      }
+      await refresh();
+      toast(ev ? 'Kegiatan diperbarui.' : 'Kegiatan baru dibuat.');
     }
   );
 }
 
-function openMemberModal(m=null){
-  if(!selectedEvent)return;
-  openModal(m?'Edit Peserta':'Tambah Peserta',
-    '<div class="field"><label>Nama Lengkap Peserta *</label><input name="name" required value="'+esc(m?.name||'')+'"></div>'+
-    '<div class="formgrid">'+
-      '<div class="field"><label>Nomor HP / WhatsApp</label><input name="phone" value="'+esc(m?.phone||'')+'"></div>'+
-      '<div class="field"><label>Nominal Wajib Iuran (Rp)</label><input name="requiredAmount" type="number" min="0" step="1000" value="'+Number(m?.requiredAmount??selectedEvent.defaultFee??0)+'"></div>'+
-    '</div>'+
-    '<div class="field"><label>Catatan Tambahan</label><textarea name="notes">'+esc(m?.notes||'')+'</textarea></div>',
-    async f=>{
-      const data={name:f.get('name').trim(),phone:f.get('phone').trim(),requiredAmount:Number(f.get('requiredAmount')||0),notes:f.get('notes').trim(),updatedAt:serverTimestamp()};
-      if(!data.name)throw Error('Nama peserta wajib diisi.');
-      if(m) await updateDoc(doc(db,'events',selectedEvent.id,'members',m.id),data);
-      else{ await addDoc(memberCol(selectedEvent.id),{...data,createdAt:serverTimestamp()}); await updateDoc(eventRef(selectedEvent.id),{memberCount:members.length+1,updatedAt:serverTimestamp()}); }
-      await loadEventDetails(selectedEvent.id); await refresh(); setPage('finance'); toast('Data peserta disimpan.');
+function openMemberModal(m = null) {
+  if (!selectedEvent) return;
+  const g = m?.gender || '';
+  openModal(m ? 'Edit Peserta' : 'Tambah Peserta',
+    '<div class="field"><label>Nama Lengkap Peserta *</label><input name="name" required value="' + esc(m?.name || '') + '"></div>' +
+    '<div class="formgrid">' +
+      '<div class="field"><label>Jenis Kelamin</label>' +
+        '<select name="gender">' +
+          '<option value="" ' + (g === '' ? 'selected' : '') + '>-- Belum Diatur --</option>' +
+          '<option value="L" ' + (g === 'L' ? 'selected' : '') + '>Laki-laki</option>' +
+          '<option value="P" ' + (g === 'P' ? 'selected' : '') + '>Perempuan</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="field"><label>Nomor HP / WhatsApp</label><input name="phone" value="' + esc(m?.phone || '') + '"></div>' +
+      '<div class="field span2"><label>Nominal Wajib Iuran (Rp)</label><input name="requiredAmount" type="number" min="0" step="1" value="' + Number(m?.requiredAmount ?? selectedEvent.defaultFee ?? 0) + '"></div>' +
+    '</div>' +
+    '<div class="field"><label>Catatan Tambahan</label><textarea name="notes">' + esc(m?.notes || '') + '</textarea></div>',
+    async f => {
+      const data = {
+        name: f.get('name').trim(),
+        gender: normalizeGender(f.get('gender')),
+        phone: f.get('phone').trim(),
+        requiredAmount: Number(f.get('requiredAmount') || 0),
+        notes: f.get('notes').trim(),
+        updatedAt: serverTimestamp()
+      };
+      if (!data.name) throw Error('Nama peserta wajib diisi.');
+      if (m) {
+        await updateDoc(doc(db, 'events', selectedEvent.id, 'members', m.id), data);
+      } else {
+        await addDoc(memberCol(selectedEvent.id), { ...data, createdAt: serverTimestamp() });
+      }
+      await refresh();
+      toast('Data peserta disimpan.');
     }
   );
 }
 
-function openExcelImportModal(){
-  if(!selectedEvent)return;
-  const root=$('#modalRoot');
-  root.innerHTML='<div class="modal-backdrop"><div class="modal">'+
-    '<h3>Import Peserta dari Excel / CSV</h3>'+
-    '<p class="small">Pilih file Excel (.xlsx, .xls) atau .csv. Pastikan ada kolom nama peserta.</p>'+
-    '<div class="field"><label>Pilih File Excel / CSV</label><input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv"></div>'+
-    '<div id="excelPreview" style="margin-top:10px;max-height:200px;overflow:auto" class="small"></div>'+
-    '<div id="excelModalErr" class="error"></div>'+
-    '<div class="modal-foot">'+
-      '<button type="button" class="secondary" id="modalCancel">Batal</button>'+
-      '<button type="button" id="startImportBtn" disabled>Import Data</button>'+
-    '</div>'+
+function openExcelImportModal() {
+  if (!selectedEvent) return;
+  const root = $('#modalRoot');
+  root.innerHTML = '<div class="modal-backdrop"><div class="modal">' +
+    '<h3>Import Peserta dari Excel / CSV</h3>' +
+    '<p class="small">Pilih file Excel (.xlsx, .xls) atau .csv. Kolom yang dikenali otomatis: <b>Nama</b>, <b>Jenis Kelamin / JK (L/P)</b>, <b>No HP / WA</b>, dan <b>Iuran / Nominal</b>.</p>' +
+    '<div class="field"><label>Pilih File Excel / CSV</label><input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv"></div>' +
+    '<div id="excelPreview" style="margin-top:10px;max-height:220px;overflow:auto" class="small"></div>' +
+    '<div id="excelModalErr" class="error"></div>' +
+    '<div class="modal-foot">' +
+      '<button type="button" class="secondary" id="modalCancel">Batal</button>' +
+      '<button type="button" id="startImportBtn" disabled>Import Data</button>' +
+    '</div>' +
   '</div></div>';
 
-  root.querySelector('#modalCancel').onclick=()=>root.innerHTML='';
+  attachBackdropClose(root);
+  root.querySelector('#modalCancel').onclick = closeModal;
   let parsedRows = [];
 
   $('#excelFileInput').onchange = e => {
     const file = e.target.files[0];
-    if(!file)return;
+    if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
       try {
-        if (typeof XLSX === 'undefined') { throw new Error('Library Excel belum siap.'); }
+        if (typeof XLSX === 'undefined') throw new Error('Library Excel belum siap.');
         const data = new Uint8Array(ev.target.result);
-        const workbook = XLSX.read(data, {type: 'array'});
-        const sheet = workbook.Sheets[workbook.SheetNames[0]];
-        const json = XLSX.utils.sheet_to_json(sheet, {defval:''});
-        
-        parsedRows = json.map(r=>{
+        const workbook = XLSX.read(data, { type: 'array' });
+        const sheetName = workbook.SheetNames[0];
+        if (!sheetName) throw new Error('File tidak memiliki sheet.');
+        const sheet = workbook.Sheets[sheetName];
+        const json = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+        const defaultFee = Number(selectedEvent.defaultFee || 0);
+
+        parsedRows = json.map(r => {
           const keys = Object.keys(r);
-          const nameKey = keys.find(k=>/nama|name|peserta/i.test(k)) || keys[0];
-          const phoneKey = keys.find(k=>/hp|phone|wa|telepon/i.test(k));
-          const feeKey = keys.find(k=>/iuran|nominal|wajib|fee/i.test(k));
+          const nameKey = keys.find(k => /nama|name|peserta/i.test(k)) || keys[0];
+          const phoneKey = keys.find(k => /\bhp\b|phone|\bwa\b|whatsapp|telepon|telp|no.?hp/i.test(k));
+          const feeKey = keys.find(k => /iuran|nominal|wajib|fee|tagihan/i.test(k));
+          const genderKey = keys.find(k => /\bjk\b|gender|kelamin|jenis.?kelamin|l\/p|\bsex\b/i.test(k));
           return {
-            name: String(r[nameKey]||'').trim(),
-            phone: phoneKey ? String(r[phoneKey]||'').trim() : '',
-            requiredAmount: feeKey && !isNaN(Number(r[feeKey])) ? Number(r[feeKey]) : Number(selectedEvent.defaultFee||0)
+            name: String(r[nameKey] || '').trim(),
+            phone: phoneKey ? String(r[phoneKey] ?? '').trim() : '',
+            gender: genderKey ? normalizeGender(r[genderKey]) : '',
+            requiredAmount: feeKey ? parseMoneyInput(r[feeKey], defaultFee) : defaultFee
           };
-        }).filter(r=>r.name);
+        }).filter(r => r.name);
 
-        if(parsedRows.length===0){ throw new Error('Tidak ada data peserta ber-nama yang ditemukan.'); }
+        if (parsedRows.length === 0) throw new Error('Tidak ada data peserta ber-nama yang ditemukan.');
 
-        $('#excelPreview').innerHTML = '<b>Terbaca ' + parsedRows.length + ' peserta:</b><br>' + parsedRows.slice(0,5).map(p=>'• ' + p.name + ' (' + (p.phone||'no HP') + ') - ' + money(p.requiredAmount)).join('<br>') + (parsedRows.length>5 ? '<br>...dan ' + (parsedRows.length-5) + ' lainnya' : '');
+        const lCount = parsedRows.filter(p => p.gender === 'L').length;
+        const pCount = parsedRows.filter(p => p.gender === 'P').length;
+        $('#excelPreview').innerHTML =
+          '<b>Terbaca ' + parsedRows.length + ' peserta</b>' +
+          ((lCount || pCount) ? ' (' + lCount + ' L · ' + pCount + ' P)' : '') + ':<br>' +
+          parsedRows.slice(0, 6).map(p =>
+            '• ' + esc(p.name) +
+            (p.gender ? ' [' + esc(p.gender) + ']' : '') +
+            ' (' + esc(p.phone || 'tanpa HP') + ') - ' + money(p.requiredAmount)
+          ).join('<br>') +
+          (parsedRows.length > 6 ? '<br>...dan ' + (parsedRows.length - 6) + ' lainnya' : '');
         $('#startImportBtn').disabled = false;
         $('#excelModalErr').textContent = '';
-      } catch(ex){
+      } catch (ex) {
+        $('#excelPreview').innerHTML = '';
         $('#excelModalErr').textContent = 'Gagal membaca file: ' + ex.message;
         $('#startImportBtn').disabled = true;
       }
@@ -603,402 +1110,619 @@ function openExcelImportModal(){
   };
 
   $('#startImportBtn').onclick = async () => {
-    if(!parsedRows.length) return;
+    if (!parsedRows.length) return;
     showLoading('Mengimport ' + parsedRows.length + ' peserta…');
     try {
       const colRef = memberCol(selectedEvent.id);
-      for(let i=0; i<parsedRows.length; i+=400){
+      for (let i = 0; i < parsedRows.length; i += 400) {
         const batch = writeBatch(db);
-        parsedRows.slice(i, i+400).forEach(m=>{
+        parsedRows.slice(i, i + 400).forEach(m => {
           const docRef = doc(colRef);
-          batch.set(docRef, {...m, notes:'Import Excel', createdAt:serverTimestamp()});
+          batch.set(docRef, { ...m, notes: 'Import Excel', createdAt: serverTimestamp() });
         });
         await batch.commit();
       }
-      await updateDoc(eventRef(selectedEvent.id),{memberCount: members.length + parsedRows.length, updatedAt:serverTimestamp()});
-      root.innerHTML='';
-      await loadEventDetails(selectedEvent.id);
+      closeModal();
       await refresh();
-      setPage('finance');
       toast('Berhasil mengimport ' + parsedRows.length + ' peserta!');
-    } catch(ex){
+    } catch (ex) {
       $('#excelModalErr').textContent = errText(ex);
     } finally { hideLoading(); }
   };
 }
 
-function openMemberCardModal(memberId){
-  const m = members.find(x=>x.id===memberId);
-  if(!m)return;
+function openMemberCardModal(memberId) {
+  const m = members.find(x => x.id === memberId);
+  if (!m) return;
   const payList = getMemberPayments(memberId);
-  const totalPaid = payList.reduce((s,t)=>s+Number(t.amount||0),0);
-  const due = Number(m.requiredAmount??selectedEvent.defaultFee??0);
-  const sisa = Math.max(0, due - totalPaid);
-  const isLunas = totalPaid >= due;
+  const st = getMemberStats(m);
 
-  const root=$('#modalRoot');
-  root.innerHTML='<div class="modal-backdrop"><div class="modal" style="width:min(100%,600px)">'+
-    '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--navy);padding-bottom:10px">'+
-      '<div>'+
-        '<h3 style="margin:0;color:var(--navy)">KARTU RIWAYAT PEMBAYARAN</h3>'+
-        '<div class="small">'+esc(selectedEvent.name)+'</div>'+
-      '</div>'+
-      '<span class="pill '+(isLunas?'green':'red')+'" style="font-size:12px;padding:5px 12px">'+(isLunas?'LUNAS':'BELUM LUNAS')+'</span>'+
-    '</div>'+
-    
-    '<div style="margin:14px 0;line-height:1.6;font-size:13px" class="panel">'+
-      '<div>Nama Peserta: <b>'+esc(m.name)+'</b></div>'+
-      '<div>No. HP / WA: <b>'+esc(m.phone||'-')+'</b></div>'+
-      '<div>Total Wajib Iuran: <b>'+money(due)+'</b></div>'+
-      '<div>Total Terbayar: <b style="color:var(--green)">'+money(totalPaid)+'</b></div>'+
-      '<div>Sisa Tunggakan: <b style="color:'+(sisa>0?'var(--red)':'var(--muted)')+'">'+money(sisa)+'</b></div>'+
-    '</div>'+
+  const root = $('#modalRoot');
+  root.innerHTML = '<div class="modal-backdrop"><div class="modal" style="width:min(100%,620px)">' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--navy);padding-bottom:10px;gap:8px">' +
+      '<div>' +
+        '<h3 style="margin:0;color:var(--navy)">KARTU RIWAYAT PEMBAYARAN</h3>' +
+        '<div class="small">' + esc(selectedEvent.name) + '</div>' +
+      '</div>' +
+      '<span class="pill ' + (st.status === 'lunas' ? 'green' : st.status === 'cicil' ? 'yellow' : 'red') + '" style="font-size:12px;padding:5px 12px">' + statusLabelText(st.status) + '</span>' +
+    '</div>' +
 
-    '<h4 style="margin:12px 0 6px">Riwayat Angsuran / Pembayaran:</h4>'+
-    '<div class="table-wrap">'+
-      '<table>'+
-        '<thead><tr><th>Ke-</th><th>Tanggal</th><th>Nominal</th><th>Metode / Ref</th><th>Kuitansi</th></tr></thead>'+
-        '<tbody>'+(payList.map((t,idx)=>'<tr>'+
-            '<td><b>#'+(idx+1)+'</b></td>'+
-            '<td>'+dateFmt(t.paymentDate)+'</td>'+
-            '<td style="font-weight:700;color:var(--green)">'+money(t.amount)+'</td>'+
-            '<td>'+esc(t.method||'-')+' '+(t.reference?'('+esc(t.reference)+')':'')+'</td>'+
-            '<td><button class="secondary" style="padding:4px 8px;font-size:11px" data-dl-receipt="'+t.id+'">Kuitansi ke-'+(idx+1)+'</button></td>'+
-          '</tr>').join('')||emptyRow(5,'Belum ada catatan pembayaran.'))+
-        '</tbody>'+
-      '</table>'+
-    '</div>'+
+    '<div style="margin:14px 0;line-height:1.65;font-size:13px" class="panel">' +
+      '<div>Nama Peserta: <b>' + esc(m.name) + '</b></div>' +
+      '<div>Jenis Kelamin: <b>' + esc(genderLabel(m.gender)) + '</b></div>' +
+      '<div>No. HP / WA: <b>' + esc(m.phone || '-') + '</b></div>' +
+      '<div>Total Wajib Iuran: <b>' + money(st.due) + '</b></div>' +
+      '<div>Total Terbayar: <b style="color:var(--green)">' + money(st.paid) + '</b></div>' +
+      '<div>Sisa Tunggakan: <b style="color:' + (st.sisa > 0 ? 'var(--red)' : 'var(--muted)') + '">' + money(st.sisa) + '</b></div>' +
+    '</div>' +
 
-    '<div class="modal-foot" style="justify-content:space-between">'+
-      '<button type="button" class="secondary" id="cardPdfBtn">Cetak Kartu PDF</button>'+
-      '<button type="button" class="secondary" id="closeModal">Tutup</button>'+
-    '</div>'+
+    '<div class="row" style="justify-content:space-between;margin:12px 0 6px">' +
+      '<h4 style="margin:0">Riwayat Angsuran / Pembayaran:</h4>' +
+      (payList.length > 0 ? '<button type="button" class="success" style="padding:5px 10px;font-size:11px" id="dlLatestCardReceipt">⬇ Kuitansi Terbaru</button>' : '') +
+    '</div>' +
+    '<div class="table-wrap">' +
+      '<table style="min-width:480px">' +
+        '<thead><tr><th>Ke-</th><th>Tanggal</th><th>Nominal</th><th>Metode / Ref</th><th>Kuitansi</th></tr></thead>' +
+        '<tbody>' + (payList.map((t, idx) => '<tr>' +
+          '<td><b>#' + (idx + 1) + '</b></td>' +
+          '<td>' + dateFmt(t.paymentDate) + '</td>' +
+          '<td style="font-weight:700;color:var(--green)">' + money(t.amount) + '</td>' +
+          '<td>' + esc(t.method || '-') + ' ' + (t.reference ? '(' + esc(t.reference) + ')' : '') + '</td>' +
+          '<td><button type="button" class="success" style="padding:4px 8px;font-size:11px" data-dl-receipt="' + esc(t.id) + '">Kuitansi ke-' + (idx + 1) + '</button></td>' +
+        '</tr>').join('') || emptyRow(5, 'Belum ada catatan pembayaran.')) +
+        '</tbody>' +
+      '</table>' +
+    '</div>' +
+
+    '<div class="modal-foot" style="justify-content:space-between">' +
+      '<button type="button" class="secondary" id="cardPdfBtn">Cetak Kartu PDF</button>' +
+      '<button type="button" class="secondary" id="closeModal">Tutup</button>' +
+    '</div>' +
   '</div></div>';
 
-  root.querySelector('#closeModal').onclick=()=>root.innerHTML='';
-  root.querySelectorAll('[data-dl-receipt]').forEach(b=>b.onclick=()=>downloadSingleTxReceipt(b.getAttribute('data-dl-receipt')));
-  root.querySelector('#cardPdfBtn').onclick=()=>downloadMemberCardPdf(m, payList, due, totalPaid, sisa, isLunas);
+  attachBackdropClose(root);
+  root.querySelector('#closeModal').onclick = closeModal;
+  if (payList.length > 0) {
+    root.querySelector('#dlLatestCardReceipt').onclick = () => downloadSingleTxReceipt(payList[payList.length - 1].id);
+  }
+  root.querySelectorAll('[data-dl-receipt]').forEach(b => b.onclick = () => downloadSingleTxReceipt(b.getAttribute('data-dl-receipt')));
+  root.querySelector('#cardPdfBtn').onclick = () => downloadMemberCardPdf(m, payList, st);
 }
 
-function openTransactionModal(t=null,memberId=''){
-  if(!selectedEvent)return;
-  const isPay=t?t.type==='payment':true;
-  openModal(t?'Edit Transaksi':'Tambah Transaksi',
-    '<div class="field"><label>Jenis Transaksi *</label>'+
-      '<select name="type" id="txType">'+
-        '<option value="payment" '+((t?.type||'payment')==='payment'?'selected':'')+'>Pembayaran Iuran Peserta</option>'+
-        '<option value="income" '+(t?.type==='income'?'selected':'')+'>Pemasukan Lain</option>'+
-        '<option value="expense" '+(t?.type==='expense'?'selected':'')+'>Pengeluaran</option>'+
-      '</select>'+
-    '</div>'+
-    '<div class="field" id="memberField">'+
-      '<label>Pilih Peserta *</label>'+
-      '<select name="memberId">'+
-        '<option value="">-- Pilih Peserta --</option>'+
-        members.map(m=>'<option value="'+m.id+'" '+((t?.memberId||memberId)===m.id?'selected':'')+'>'+esc(m.name)+' ('+money(getPaid(m.id))+' / '+money(m.requiredAmount??selectedEvent.defaultFee)+')</option>').join('')+
-      '</select>'+
-    '</div>'+
-    '<div class="formgrid">'+
-      '<div class="field"><label>Tanggal *</label><input name="paymentDate" type="date" required value="'+esc(t?.paymentDate||today())+'"></div>'+
-      '<div class="field"><label>Jumlah Nominal (Rp) *</label><input name="amount" type="number" min="1" step="1" required value="'+Number(t?.amount||'')+ '"></div>'+
-      '<div class="field"><label>Metode Pembayaran</label>'+
-        '<select name="method">'+
-          '<option value="Tunai" '+((t?.method||'Tunai')==='Tunai'?'selected':'')+'>Tunai</option>'+
-          '<option value="Transfer" '+(t?.method==='Transfer'?'selected':'')+'>Transfer Bank / QRIS</option>'+
-          '<option value="Lainnya" '+(t?.method==='Lainnya'?'selected':'')+'>Lainnya</option>'+
-        '</select>'+
-      '</div>'+
-      '<div class="field"><label>Referensi / Bukti (opsional)</label><input name="reference" value="'+esc(t?.reference||'')+'" placeholder="Contoh: Transfer BCA"></div>'+
-    '</div>'+
-    '<div class="field"><label>Catatan / Uraian *</label><textarea name="note" required>'+esc(t?.note||(isPay?'Pembayaran iuran':''))+'</textarea></div>',
-    async f=>{
-      const type=f.get('type'), amount=Number(f.get('amount'));
-      if(!Number.isFinite(amount)||amount<=0)throw Error('Jumlah harus lebih dari nol.');
-      if(type==='payment'&&!f.get('memberId'))throw Error('Pilih peserta untuk pembayaran iuran.');
-      const data={type,memberId:type==='payment'?f.get('memberId'):'',paymentDate:f.get('paymentDate'),amount,method:f.get('method'),reference:f.get('reference').trim(),note:f.get('note').trim(),updatedAt:serverTimestamp(),updatedBy:currentUser.uid};
-      if(t) await updateDoc(doc(db,'events',selectedEvent.id,'transactions',t.id),data);
-      else await addDoc(txCol(selectedEvent.id),{...data,status:'active',createdAt:serverTimestamp(),createdBy:currentUser.uid});
-      await loadEventDetails(selectedEvent.id); await refresh(); setPage('finance'); toast(t?'Transaksi diperbarui.':'Transaksi berhasil dicatat.');
+function openPaymentSuccessModal(txId) {
+  const t = transactions.find(x => x.id === txId);
+  if (!t) return;
+  const m = members.find(x => x.id === t.memberId);
+  const payList = getMemberPayments(t.memberId);
+  const seqIndex = payList.findIndex(x => x.id === txId) + 1;
+  const st = m ? getMemberStats(m) : null;
+
+  const root = $('#modalRoot');
+  root.innerHTML = '<div class="modal-backdrop"><div class="modal" style="width:min(100%,440px)">' +
+    '<div class="success-box">' +
+      '<div class="success-icon">✓</div>' +
+      '<h3 style="margin:0 0 4px;color:var(--navy)">Pembayaran Berhasil Dicatat!</h3>' +
+      '<div class="small">' + kwCode(t.id) + ' · Pembayaran Ke-' + (seqIndex || 1) + '</div>' +
+    '</div>' +
+    '<div class="panel" style="background:#f8fafc;margin:14px 0;font-size:13px;line-height:1.7">' +
+      '<div>Peserta: <b>' + esc(m?.name || t.memberNameSnapshot || '-') + '</b></div>' +
+      '<div>Nominal: <b style="color:var(--green);font-size:15px">' + money(t.amount) + '</b></div>' +
+      '<div>Tanggal &amp; Metode: <b>' + dateFmt(t.paymentDate) + ' (' + esc(t.method || 'Tunai') + ')</b></div>' +
+      (st ? '<div>Status Iuran: ' + statusBadgeHtml(st.status) + (st.sisa > 0 ? ' <span class="small">(Sisa: ' + money(st.sisa) + ')</span>' : '') + '</div>' : '') +
+    '</div>' +
+    '<button type="button" id="psDownloadReceipt" style="width:100%;margin-bottom:8px;background:var(--green)">⬇ Unduh Kuitansi (PNG)</button>' +
+    '<div class="modal-foot" style="justify-content:space-between;margin-top:8px">' +
+      (m ? '<button type="button" class="secondary" id="psOpenCard">Lihat Riwayat</button>' : '<span></span>') +
+      '<button type="button" class="secondary" id="closeModal">Tutup</button>' +
+    '</div>' +
+  '</div></div>';
+
+  attachBackdropClose(root);
+  root.querySelector('#closeModal').onclick = closeModal;
+  root.querySelector('#psDownloadReceipt').onclick = () => downloadSingleTxReceipt(t.id);
+  const cardBtn = root.querySelector('#psOpenCard');
+  if (cardBtn && m) cardBtn.onclick = () => openMemberCardModal(m.id);
+}
+
+function openTransactionModal(t = null, memberId = '') {
+  if (!selectedEvent) return;
+  const isPay = t ? t.type === 'payment' : true;
+  openModal(t ? 'Edit Transaksi' : 'Tambah Transaksi',
+    '<div class="field"><label>Jenis Transaksi *</label>' +
+      '<select name="type" id="txType">' +
+        '<option value="payment" ' + ((t?.type || 'payment') === 'payment' ? 'selected' : '') + '>Pembayaran Iuran Peserta</option>' +
+        '<option value="income" ' + (t?.type === 'income' ? 'selected' : '') + '>Pemasukan Lain</option>' +
+        '<option value="expense" ' + (t?.type === 'expense' ? 'selected' : '') + '>Pengeluaran</option>' +
+      '</select>' +
+    '</div>' +
+    '<div class="field" id="memberField">' +
+      '<label>Pilih Peserta *</label>' +
+      '<select name="memberId">' +
+        '<option value="">-- Pilih Peserta --</option>' +
+        members.map(m => {
+          const st = getMemberStats(m);
+          const gTag = m.gender ? ' [' + m.gender + ']' : '';
+          return '<option value="' + esc(m.id) + '" ' + ((t?.memberId || memberId) === m.id ? 'selected' : '') + '>' + esc(m.name) + gTag + ' (' + money(st.paid) + ' / ' + money(st.due) + ')</option>';
+        }).join('') +
+      '</select>' +
+    '</div>' +
+    '<div class="formgrid">' +
+      '<div class="field"><label>Tanggal *</label><input name="paymentDate" type="date" required value="' + esc(t?.paymentDate || today()) + '"></div>' +
+      '<div class="field"><label>Jumlah Nominal (Rp) *</label><input name="amount" type="number" min="1" step="1" required value="' + (t ? Number(t.amount || '') : '') + '"></div>' +
+      '<div class="field"><label>Metode Pembayaran</label>' +
+        '<select name="method">' +
+          '<option value="Tunai" ' + ((t?.method || 'Tunai') === 'Tunai' ? 'selected' : '') + '>Tunai</option>' +
+          '<option value="Transfer" ' + (t?.method === 'Transfer' ? 'selected' : '') + '>Transfer Bank / QRIS</option>' +
+          '<option value="Lainnya" ' + (t?.method === 'Lainnya' ? 'selected' : '') + '>Lainnya</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="field"><label>Referensi / Bukti (opsional)</label><input name="reference" value="' + esc(t?.reference || '') + '" placeholder="Contoh: Transfer BCA"></div>' +
+    '</div>' +
+    '<div class="field"><label>Catatan / Uraian *</label><textarea name="note" required>' + esc(t?.note || (isPay ? 'Pembayaran iuran' : '')) + '</textarea></div>',
+    async f => {
+      const type = f.get('type');
+      const amount = Number(f.get('amount'));
+      if (!Number.isFinite(amount) || amount <= 0) throw Error('Jumlah harus lebih dari nol.');
+      const selMemberId = type === 'payment' ? f.get('memberId') : '';
+      if (type === 'payment' && !selMemberId) throw Error('Pilih peserta untuk pembayaran iuran.');
+      const selMemberObj = selMemberId ? members.find(x => x.id === selMemberId) : null;
+      const snapshotName = selMemberObj ? selMemberObj.name : (t?.memberId === selMemberId ? (t?.memberNameSnapshot || '') : '');
+      const data = {
+        type,
+        memberId: selMemberId,
+        memberNameSnapshot: type === 'payment' ? snapshotName : '',
+        paymentDate: f.get('paymentDate'),
+        amount,
+        method: f.get('method'),
+        reference: f.get('reference').trim(),
+        note: f.get('note').trim(),
+        updatedAt: serverTimestamp(),
+        updatedBy: currentUser.uid
+      };
+      if (t) {
+        await updateDoc(doc(db, 'events', selectedEvent.id, 'transactions', t.id), data);
+        await refresh();
+        toast('Transaksi diperbarui.');
+        return false;
+      } else {
+        const docRef = await addDoc(txCol(selectedEvent.id), { ...data, status: 'active', createdAt: serverTimestamp(), createdBy: currentUser.uid });
+        await refresh();
+        if (type === 'payment') {
+          openPaymentSuccessModal(docRef.id);
+          return true; // keep modalRoot populated with success modal
+        }
+        toast('Transaksi berhasil dicatat.');
+        return false;
+      }
     }
   );
-  const typeSel=$('#txType'), memberField=$('#memberField');
-  const updateF=()=>memberField.classList.toggle('hidden',typeSel.value!=='payment');
-  typeSel.onchange=updateF; updateF();
+  const typeSel = $('#txType');
+  const memberField = $('#memberField');
+  const updateF = () => memberField.classList.toggle('hidden', typeSel.value !== 'payment');
+  typeSel.onchange = updateF;
+  updateF();
 }
 
-async function toggleArchive(id){
-  const ev=events.find(e=>e.id===id); if(!ev)return;
-  if(!confirm((ev.status==='archived'?'Aktifkan kembali':'Arsipkan')+' kegiatan "'+ev.name+'"?'))return;
+async function toggleArchive(id) {
+  const ev = events.find(e => e.id === id); if (!ev) return;
+  if (!confirm((ev.status === 'archived' ? 'Aktifkan kembali' : 'Arsipkan') + ' kegiatan "' + ev.name + '"?')) return;
   showLoading('Memproses status kegiatan…');
-  try{ await updateDoc(eventRef(id),{status:ev.status==='archived'?'active':'archived',updatedAt:serverTimestamp()}); await refresh(); toast('Status kegiatan diperbarui.'); }
-  catch(e){toast(errText(e));} finally { hideLoading(); }
+  try {
+    await updateDoc(eventRef(id), { status: ev.status === 'archived' ? 'active' : 'archived', updatedAt: serverTimestamp() });
+    await refresh();
+    toast('Status kegiatan diperbarui.');
+  } catch (e) { toast(errText(e)); } finally { hideLoading(); }
 }
 
-async function deleteEvent(id){
-  const ev=events.find(e=>e.id===id); if(!ev)return;
-  if(!confirm('Hapus permanen kegiatan "'+ev.name+'" beserta seluruh data peserta & transaksinya?'))return;
+async function deleteEvent(id) {
+  const ev = events.find(e => e.id === id); if (!ev) return;
+  if (!confirm('Hapus permanen kegiatan "' + ev.name + '" beserta seluruh data peserta & transaksinya?')) return;
   showLoading('Menghapus kegiatan…');
-  try{
-    const [ms,ts]=await Promise.all([getDocs(memberCol(id)),getDocs(txCol(id))]);
-    const all=[...ms.docs,...ts.docs];
-    for(let i=0;i<all.length;i+=400){ const batch=writeBatch(db); all.slice(i,i+400).forEach(d=>batch.delete(d.ref)); await batch.commit(); }
+  try {
+    const [ms, ts] = await Promise.all([getDocs(memberCol(id)), getDocs(txCol(id))]);
+    const all = [...ms.docs, ...ts.docs];
+    for (let i = 0; i < all.length; i += 400) {
+      const batch = writeBatch(db);
+      all.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+      await batch.commit();
+    }
     await deleteDoc(eventRef(id));
-    if(selectedEvent?.id===id){selectedEvent=null;members=[];transactions=[];}
-    await refresh(); toast('Kegiatan berhasil dihapus.');
-  } catch(e){toast(errText(e));} finally { hideLoading(); }
+    if (selectedEvent?.id === id) { selectedEvent = null; members = []; transactions = []; resetFilters(); }
+    await refresh();
+    toast('Kegiatan berhasil dihapus.');
+  } catch (e) { toast(errText(e)); } finally { hideLoading(); }
 }
 
-async function deleteMember(id){
-  const m=members.find(x=>x.id===id); if(!m)return;
-  if(!confirm('Hapus peserta '+m.name+'? Transaksi yang pernah dicatat tetap tersimpan.'))return;
+async function deleteMember(id) {
+  const m = members.find(x => x.id === id); if (!m) return;
+  if (!confirm('Hapus peserta ' + m.name + '? Transaksi yang pernah dicatat tetap tersimpan.')) return;
   showLoading('Menghapus peserta…');
-  try{
-    await deleteDoc(doc(db,'events',selectedEvent.id,'members',id));
-    await updateDoc(eventRef(selectedEvent.id),{memberCount:Math.max(0,members.length-1),updatedAt:serverTimestamp()});
-    await loadEventDetails(selectedEvent.id); await refresh(); setPage('finance'); toast('Peserta dihapus.');
-  } catch(e){toast(errText(e));} finally { hideLoading(); }
+  try {
+    await deleteDoc(doc(db, 'events', selectedEvent.id, 'members', id));
+    await refresh();
+    toast('Peserta dihapus.');
+  } catch (e) { toast(errText(e)); } finally { hideLoading(); }
 }
 
-async function toggleVoidTx(id){
-  const t=transactions.find(x=>x.id===id); if(!t)return;
-  const next=t.status==='void'?'active':'void';
-  if(!confirm(next==='void'?'Batalkan transaksi ini?':'Aktifkan kembali transaksi ini?'))return;
+async function toggleVoidTx(id) {
+  const t = transactions.find(x => x.id === id); if (!t) return;
+  const next = t.status === 'void' ? 'active' : 'void';
+  if (!confirm(next === 'void' ? 'Batalkan transaksi ini?' : 'Aktifkan kembali transaksi ini?')) return;
   showLoading('Mengubah status transaksi…');
-  try{
-    await updateDoc(doc(db,'events',selectedEvent.id,'transactions',id),{status:next,updatedAt:serverTimestamp()});
-    await loadEventDetails(selectedEvent.id); await refresh(); setPage('finance'); toast('Status transaksi diperbarui.');
-  } catch(e){toast(errText(e));} finally { hideLoading(); }
+  try {
+    await updateDoc(doc(db, 'events', selectedEvent.id, 'transactions', id), { status: next, updatedAt: serverTimestamp() });
+    await refresh();
+    toast('Status transaksi diperbarui.');
+  } catch (e) { toast(errText(e)); } finally { hideLoading(); }
 }
 
-async function downloadSingleTxReceipt(txId){
-  const t = transactions.find(x=>x.id===txId); if(!t)return;
-  const m = members.find(x=>x.id===t.memberId);
-  const payList = getMemberPayments(t.memberId);
-  const seqIndex = payList.findIndex(x=>x.id===txId) + 1;
-  const totalPaid = payList.reduce((s,x)=>s+Number(x.amount||0),0);
-  const due = Number(m?.requiredAmount??selectedEvent?.defaultFee??0);
+async function downloadSingleTxReceipt(txId) {
+  const t = transactions.find(x => x.id === txId); if (!t) return;
+  if (typeof window.html2canvas !== 'function') { toast('Library pembuat gambar kuitansi belum siap.'); return; }
+  const m = members.find(x => x.id === t.memberId);
+  const displayName = m?.name || t.memberNameSnapshot || 'Peserta';
+  const payList = t.memberId ? getMemberPayments(t.memberId) : [];
+  const seqIndex = payList.findIndex(x => x.id === txId) + 1;
+  const totalPaid = payList.reduce((s, x) => s + Number(x.amount || 0), 0);
+  const due = Number(m?.requiredAmount ?? selectedEvent?.defaultFee ?? 0);
   const sisa = Math.max(0, due - totalPaid);
-  const isLunas = totalPaid >= due;
+  const isLunas = m ? totalPaid >= due : false;
 
   showLoading('Membuat file Kuitansi…');
+  let wrap = null;
   try {
-    const wrap = document.createElement('div');
+    wrap = document.createElement('div');
     wrap.style.cssText = 'position:fixed;left:-9999px;top:0;width:680px;padding:30px;background:white;color:#123b63;font-family:Arial,sans-serif;border:3px solid #123b63;border-radius:12px';
-    wrap.innerHTML = 
-      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f4c84a;padding-bottom:14px">'+
-        '<div>'+
-          '<div style="font-size:24px;font-weight:900">KUITANSI PEMBAYARAN</div>'+
-          '<div style="font-size:13px;margin-top:2px;color:#475569">'+esc(selectedEvent?.name||'Kegiatan')+'</div>'+
-        '</div>'+
-        '<div style="background:#f4c84a;color:#123b63;border-radius:10px;padding:8px 14px;font-weight:900;font-size:18px">MI</div>'+
-      '</div>'+
-      '<div style="padding:20px 0;font-size:15px;line-height:1.9">'+
-        '<div>No. Kuitansi: <b>KW-'+t.id.slice(-6).toUpperCase()+'</b></div>'+
-        '<div>Telah diterima dari: <b style="font-size:17px;color:#123b63">'+esc(m?.name||'Peserta')+'</b></div>'+
-        '<div>Pembayaran Ke: <b>Ke-'+(seqIndex||1)+'</b></div>'+
-        '<div>Jumlah Pembayaran: <b style="font-size:20px;color:#137547">'+money(t.amount)+'</b></div>'+
-        '<div>Terbilang: <i style="text-transform:capitalize">'+terbilang(Number(t.amount))+' rupiah</i></div>'+
-        '<div>Untuk Keterangan: <b>'+esc(t.note||'Iuran Kegiatan')+'</b></div>'+
-        '<div>Tanggal & Metode: <b>'+dateFmt(t.paymentDate)+' ('+(t.method||'Tunai')+')</b></div>'+
-        '<div style="margin-top:8px;padding:8px 12px;background:'+(isLunas?'#e7f8ef':'#fff0ef')+';border-radius:8px;display:inline-block">'+
-          'Status Iuran Peserta: <b style="color:'+(isLunas?'#137547':'#b42318')+'">'+(isLunas?'LUNAS':'BELUM LUNAS (Sisa: '+money(sisa)+')')+'</b>'+
-        '</div>'+
-      '</div>'+
-      '<div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px dashed #cbd5e1;padding-top:14px">'+
-        '<div style="font-size:11px;color:#64748b">Simpan kuitansi ini sebagai bukti pembayaran resmi.</div>'+
-        '<div style="text-align:center;width:180px;font-size:13px">'+
-          'Penerima / Bendahara,<br><br><br><b>( Admin Keuangan )</b>'+
-        '</div>'+
+    wrap.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f4c84a;padding-bottom:14px">' +
+        '<div>' +
+          '<div style="font-size:24px;font-weight:900">KUITANSI PEMBAYARAN</div>' +
+          '<div style="font-size:13px;margin-top:2px;color:#475569">' + esc(selectedEvent?.name || 'Kegiatan') + '</div>' +
+        '</div>' +
+        '<div style="background:#f4c84a;color:#123b63;border-radius:10px;padding:8px 14px;font-weight:900;font-size:18px">MI</div>' +
+      '</div>' +
+      '<div style="padding:20px 0;font-size:15px;line-height:1.9">' +
+        '<div>No. Kuitansi: <b>' + kwCode(t.id) + '</b></div>' +
+        '<div>Telah diterima dari: <b style="font-size:17px;color:#123b63">' + esc(displayName) + '</b></div>' +
+        '<div>Pembayaran Ke: <b>Ke-' + (seqIndex || 1) + '</b></div>' +
+        '<div>Jumlah Pembayaran: <b style="font-size:20px;color:#137547">' + money(t.amount) + '</b></div>' +
+        '<div>Terbilang: <i style="text-transform:capitalize">' + esc(terbilang(Number(t.amount))) + ' rupiah</i></div>' +
+        '<div>Untuk Keterangan: <b>' + esc(t.note || 'Iuran Kegiatan') + '</b></div>' +
+        '<div>Tanggal &amp; Metode: <b>' + dateFmt(t.paymentDate) + ' (' + esc(t.method || 'Tunai') + ')</b></div>' +
+        (m ? '<div style="margin-top:8px;padding:8px 12px;background:' + (isLunas ? '#e7f8ef' : '#fff0ef') + ';border-radius:8px;display:inline-block">' +
+          'Status Iuran Peserta: <b style="color:' + (isLunas ? '#137547' : '#b42318') + '">' + (isLunas ? 'LUNAS' : 'BELUM LUNAS (Sisa: ' + money(sisa) + ')') + '</b>' +
+        '</div>' : '') +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px dashed #cbd5e1;padding-top:14px">' +
+        '<div style="font-size:11px;color:#64748b">Simpan kuitansi ini sebagai bukti pembayaran resmi.</div>' +
+        '<div style="text-align:center;width:180px;font-size:13px">' +
+          'Penerima / Bendahara,<br><br><br><b>( Admin Keuangan )</b>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(wrap);
-    const canvas = await window.html2canvas(wrap, {scale:2, backgroundColor:'#ffffff'});
-    wrap.remove();
+    const canvas = await window.html2canvas(wrap, { scale: 2, backgroundColor: '#ffffff' });
     const a = document.createElement('a');
-    a.download = 'Kuitansi-'+slug(m?.name||'peserta')+'-ke'+(seqIndex||1)+'.png';
+    a.download = 'Kuitansi-' + slug(displayName) + '-ke' + (seqIndex || 1) + '.png';
     a.href = canvas.toDataURL('image/png');
     a.click();
     toast('Kuitansi berhasil diunduh.');
-  } catch(e){ toast('Gagal membuat kuitansi.'); }
-  finally { hideLoading(); }
+  } catch (e) {
+    console.error('Gagal membuat kuitansi:', e);
+    toast('Gagal membuat kuitansi: ' + (e?.message || 'terjadi kesalahan'));
+  } finally {
+    if (wrap) wrap.remove();
+    hideLoading();
+  }
 }
 
-function downloadMemberCardPdf(m, payList, due, totalPaid, sisa, isLunas){
+function downloadMemberCardPdf(m, payList, st) {
   const jsPDF = window.jspdf ? window.jspdf.jsPDF : null;
-  if(!jsPDF){ toast('Library PDF belum siap.'); return; }
-  const doc = new jsPDF({unit:'mm', format:'a4'});
+  if (!jsPDF) { toast('Library PDF belum siap.'); return; }
+  const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
 
-  doc.setFontSize(16); doc.setTextColor(18, 59, 99); doc.text("KARTU RIWAYAT PEMBAYARAN IURAN", 14, 15);
-  doc.setFontSize(10); doc.setTextColor(100); doc.text("Kegiatan: " + (selectedEvent?.name||''), 14, 21);
+  pdf.setFontSize(16); pdf.setTextColor(18, 59, 99); pdf.text('KARTU RIWAYAT PEMBAYARAN IURAN', 14, 15);
+  pdf.setFontSize(10); pdf.setTextColor(100); pdf.text('Kegiatan: ' + (selectedEvent?.name || ''), 14, 21);
 
-  doc.setLineWidth(0.5); doc.setDrawColor(18, 59, 99); doc.line(14, 24, 196, 24);
+  pdf.setLineWidth(0.5); pdf.setDrawColor(18, 59, 99); pdf.line(14, 24, 196, 24);
 
-  doc.setFontSize(10); doc.setTextColor(30);
-  doc.text("Nama Peserta : " + m.name, 14, 32);
-  doc.text("No. HP / WA  : " + (m.phone||'-'), 14, 38);
-  doc.text("Total Wajib  : " + money(due), 14, 44);
+  pdf.setFontSize(10); pdf.setTextColor(30);
+  pdf.text('Nama Peserta  : ' + m.name, 14, 32);
+  pdf.text('Jenis Kelamin : ' + genderLabel(m.gender), 14, 38);
+  pdf.text('No. HP / WA   : ' + (m.phone || '-'), 14, 44);
 
-  doc.text("Total Terbayar : " + money(totalPaid), 110, 32);
-  doc.text("Sisa Tunggakan : " + money(sisa), 110, 38);
-  doc.text("Status Iuran   : " + (isLunas?'LUNAS':'BELUM LUNAS'), 110, 44);
+  pdf.text('Total Wajib    : ' + money(st.due), 110, 32);
+  pdf.text('Total Terbayar : ' + money(st.paid), 110, 38);
+  pdf.text('Sisa / Status  : ' + money(st.sisa) + ' (' + statusLabelText(st.status) + ')', 110, 44);
 
   const tableData = payList.map((t, idx) => [
-    '#' + (idx+1),
+    '#' + (idx + 1),
+    kwCode(t.id),
     dateFmt(t.paymentDate),
     money(t.amount),
-    t.method||'Tunai',
-    t.note||'Pembayaran iuran'
+    t.method || 'Tunai',
+    t.note || 'Pembayaran iuran'
   ]);
 
-  doc.autoTable({
+  pdf.autoTable({
     startY: 50,
-    head: [['Ke-', 'Tanggal', 'Nominal', 'Metode', 'Uraian / Catatan']],
-    body: tableData,
+    head: [['Ke-', 'No. Kuitansi', 'Tanggal', 'Nominal', 'Metode', 'Uraian / Catatan']],
+    body: tableData.length ? tableData : [['-', '-', '-', '-', '-', 'Belum ada pembayaran']],
+    foot: tableData.length ? [['', '', 'TOTAL TERBAYAR', money(st.paid), '', '']] : undefined,
     theme: 'grid',
     headStyles: { fillColor: [18, 59, 99], fontSize: 9, fontStyle: 'bold' },
+    footStyles: { fillColor: [234, 243, 255], textColor: [18, 59, 99], fontStyle: 'bold', fontSize: 9 },
     styles: { fontSize: 8, cellPadding: 2.5 },
+    columnStyles: { 3: { halign: 'right' } },
     margin: { left: 14, right: 14 }
   });
 
-  doc.save('Kartu-Riwayat-' + slug(m.name) + '.pdf');
+  pdf.save('Kartu-Riwayat-' + slug(m.name) + '.pdf');
   toast('Kartu Riwayat PDF diunduh.');
 }
 
-async function generatePdfReport(type, evId){
+async function generatePdfReport(type, evId) {
   const targetId = evId || $('#reportEvent')?.value || selectedEvent?.id;
-  if(!targetId){ toast('Pilih kegiatan terlebih dahulu.'); return; }
+  if (!targetId) { toast('Pilih kegiatan terlebih dahulu.'); return; }
 
   showLoading('Membuat file PDF Laporan…');
   try {
-    if(!selectedEvent || selectedEvent.id !== targetId){ await loadEventDetails(targetId); }
+    if (!selectedEvent || selectedEvent.id !== targetId) { await loadEventDetails(targetId); }
     const jsPDF = window.jspdf ? window.jspdf.jsPDF : null;
-    if(!jsPDF){ toast('Library PDF belum siap.'); return; }
-    const doc = new jsPDF({orientation:'p', unit:'mm', format:'a4'});
+    if (!jsPDF) { toast('Library PDF belum siap.'); return; }
+    const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+    const pageCountExp = '{total_pages_count_string}';
 
-    if(type==='bku'){
-      doc.setFontSize(15); doc.setTextColor(18, 59, 99); doc.text("LAPORAN BUKU KAS UMUM (BKU)", 14, 15);
-      doc.setFontSize(10); doc.setTextColor(100); doc.text("Kegiatan: " + selectedEvent.name + " | Tanggal Cetak: " + dateFmt(today()), 14, 21);
-      doc.line(14, 23, 196, 23);
+    if (type === 'bku') {
+      pdf.setFontSize(15); pdf.setTextColor(18, 59, 99); pdf.text('LAPORAN BUKU KAS UMUM (BKU)', 14, 15);
+      pdf.setFontSize(9.5); pdf.setTextColor(100);
+      pdf.text('Kegiatan: ' + selectedEvent.name + '  |  Tanggal Cetak: ' + dateFmt(today()), 14, 21);
+      pdf.setDrawColor(18, 59, 99); pdf.line(14, 23, 196, 23);
 
-      let runBalance = Number(selectedEvent.openingBalance||0);
-      const sorted = [...transactions].sort((a,b)=>(a.paymentDate||'').localeCompare(b.paymentDate||''));
+      let runBalance = Number(selectedEvent.openingBalance || 0);
+      let totalMasuk = 0;
+      let totalKeluar = 0;
+      let no = 1;
+      const sorted = [...transactions].sort((a, b) => (a.paymentDate || '').localeCompare(b.paymentDate || ''));
       const rows = [
-        ['-', selectedEvent.startDate||'-', 'Saldo Awal Kegiatan', '-', '-', '-', money(runBalance)]
+        ['-', dateFmt(selectedEvent.startDate), 'Saldo Awal Kegiatan', '-', '-', '-', money(runBalance)]
       ];
 
-      sorted.forEach((t, i) => {
-        if(t.status==='void') return;
-        const masuk = t.type!=='expense' ? Number(t.amount) : 0;
-        const keluar = t.type==='expense' ? Number(t.amount) : 0;
+      sorted.forEach(t => {
+        if (t.status === 'void') return;
+        const masuk = t.type !== 'expense' ? Number(t.amount || 0) : 0;
+        const keluar = t.type === 'expense' ? Number(t.amount || 0) : 0;
+        totalMasuk += masuk;
+        totalKeluar += keluar;
         runBalance += (masuk - keluar);
         rows.push([
-          i+1,
+          no++,
           dateFmt(t.paymentDate),
           t.note || typeName(t.type),
-          t.memberId ? memberName(t.memberId) : '-',
+          (t.memberId || t.memberNameSnapshot) ? memberName(t.memberId, t) : '-',
           masuk > 0 ? money(masuk) : '-',
           keluar > 0 ? money(keluar) : '-',
           money(runBalance)
         ]);
       });
 
-      doc.autoTable({
+      pdf.autoTable({
         startY: 27,
         head: [['No', 'Tanggal', 'Uraian Transaksi', 'Peserta', 'Masuk', 'Keluar', 'Saldo']],
         body: rows,
+        foot: [['', '', 'TOTAL MUTASI & SALDO AKHIR', '', money(totalMasuk), money(totalKeluar), money(runBalance)]],
         theme: 'striped',
         headStyles: { fillColor: [18, 59, 99], fontSize: 8, fontStyle: 'bold' },
-        styles: { fontSize: 7.5, cellPadding: 2 },
-        columnStyles: { 0:{cellWidth:8}, 1:{cellWidth:22}, 2:{cellWidth:50}, 3:{cellWidth:35}, 4:{cellWidth:25}, 5:{cellWidth:25}, 6:{cellWidth:25} },
-        didDrawPage: (data) => {
-          doc.setFontSize(8); doc.setTextColor(150);
-          doc.text("Halaman " + data.pageNumber, 196, 287, {align:'right'});
+        footStyles: { fillColor: [234, 243, 255], textColor: [18, 59, 99], fontSize: 7.5, fontStyle: 'bold' },
+        styles: { fontSize: 7.5, cellPadding: 2, overflow: 'linebreak' },
+        margin: { left: 14, right: 14 },
+        columnStyles: {
+          0: { cellWidth: 8 },
+          1: { cellWidth: 20 },
+          2: { cellWidth: 46 },
+          3: { cellWidth: 33 },
+          4: { cellWidth: 25, halign: 'right' },
+          5: { cellWidth: 25, halign: 'right' },
+          6: { cellWidth: 25, halign: 'right' }
+        },
+        didDrawPage: data => {
+          pdf.setFontSize(8); pdf.setTextColor(150);
+          pdf.text('Halaman ' + data.pageNumber + ' dari ' + pageCountExp, 196, 287, { align: 'right' });
         }
       });
-      doc.save("Laporan-BKU-" + slug(selectedEvent.name) + ".pdf");
+      if (typeof pdf.putTotalPages === 'function') pdf.putTotalPages(pageCountExp);
+      pdf.save('Laporan-BKU-' + slug(selectedEvent.name) + '.pdf');
     } else {
-      doc.setFontSize(15); doc.setTextColor(18, 59, 99); doc.text("REKAPITULASI PEMBAYARAN IURAN PESERTA", 14, 15);
-      doc.setFontSize(10); doc.setTextColor(100); doc.text("Kegiatan: " + selectedEvent.name + " | Tanggal Cetak: " + dateFmt(today()), 14, 21);
-      doc.line(14, 23, 196, 23);
+      const fStatus = $('#reportStatusFilter')?.value || 'all';
+      const fGender = $('#reportGenderFilter')?.value || 'all';
+      const list = members
+        .map(m => ({ m, st: getMemberStats(m) }))
+        .filter(({ m, st }) => matchMemberStatus(st, fStatus) && matchMemberGender(m, fGender));
 
-      const rows = members.map((m, i) => {
-        const due = Number(m.requiredAmount??selectedEvent.defaultFee??0);
-        const paid = getPaid(m.id);
-        const sisa = Math.max(0, due - paid);
-        return [
-          i+1,
-          m.name,
-          m.phone||'-',
-          money(due),
-          money(paid),
-          money(sisa),
-          paid >= due ? 'LUNAS' : 'BELUM LUNAS'
-        ];
-      });
+      const cL = list.filter(x => x.m.gender === 'L').length;
+      const cP = list.filter(x => x.m.gender === 'P').length;
+      const cLunas = list.filter(x => x.st.status === 'lunas').length;
+      const cCicil = list.filter(x => x.st.status === 'cicil').length;
+      const cUnpaid = list.filter(x => x.st.status === 'unpaid').length;
+      const sumDue = list.reduce((s, x) => s + x.st.due, 0);
+      const sumPaid = list.reduce((s, x) => s + x.st.paid, 0);
+      const sumSisa = list.reduce((s, x) => s + x.st.sisa, 0);
 
-      doc.autoTable({
-        startY: 27,
-        head: [['No', 'Nama Peserta', 'No HP', 'Wajib Iuran', 'Terbayar', 'Sisa', 'Status']],
-        body: rows,
+      pdf.setFontSize(15); pdf.setTextColor(18, 59, 99); pdf.text('REKAPITULASI PEMBAYARAN IURAN PESERTA', 14, 15);
+      pdf.setFontSize(9); pdf.setTextColor(100);
+      pdf.text('Kegiatan: ' + selectedEvent.name + '  |  Tanggal Cetak: ' + dateFmt(today()), 14, 21);
+      pdf.text('Filter: ' + filterStatusLabel(fStatus) + ' · ' + filterGenderLabel(fGender), 14, 26);
+      pdf.setTextColor(30);
+      pdf.text('Ringkasan: ' + list.length + ' Peserta (' + cL + ' L, ' + cP + ' P)  |  ' + cLunas + ' Lunas · ' + cCicil + ' Cicilan · ' + cUnpaid + ' Belum Bayar', 14, 31);
+      pdf.setDrawColor(18, 59, 99); pdf.line(14, 33.5, 196, 33.5);
+
+      const rows = list.map(({ m, st }, i) => [
+        i + 1,
+        m.name,
+        m.gender || '-',
+        m.phone || '-',
+        money(st.due),
+        money(st.paid),
+        money(st.sisa),
+        statusLabelText(st.status)
+      ]);
+
+      pdf.autoTable({
+        startY: 37,
+        head: [['No', 'Nama Peserta', 'JK', 'No HP', 'Wajib Iuran', 'Terbayar', 'Sisa', 'Status']],
+        body: rows.length ? rows : [['-', 'Tidak ada peserta sesuai filter', '-', '-', '-', '-', '-', '-']],
+        foot: rows.length ? [['', 'TOTAL (' + list.length + ' Peserta)', '', '', money(sumDue), money(sumPaid), money(sumSisa), '']] : undefined,
         theme: 'striped',
         headStyles: { fillColor: [18, 59, 99], fontSize: 8, fontStyle: 'bold' },
-        styles: { fontSize: 8, cellPadding: 2.5 },
-        didDrawPage: (data) => {
-          doc.setFontSize(8); doc.setTextColor(150);
-          doc.text("Halaman " + data.pageNumber, 196, 287, {align:'right'});
+        footStyles: { fillColor: [234, 243, 255], textColor: [18, 59, 99], fontSize: 7.5, fontStyle: 'bold' },
+        styles: { fontSize: 7.5, cellPadding: 2.2, overflow: 'linebreak' },
+        margin: { left: 14, right: 14 },
+        columnStyles: {
+          0: { cellWidth: 8 },
+          1: { cellWidth: 42 },
+          2: { cellWidth: 10, halign: 'center' },
+          3: { cellWidth: 28 },
+          4: { cellWidth: 24, halign: 'right' },
+          5: { cellWidth: 24, halign: 'right' },
+          6: { cellWidth: 24, halign: 'right' },
+          7: { cellWidth: 22, halign: 'center' }
+        },
+        didDrawPage: data => {
+          pdf.setFontSize(8); pdf.setTextColor(150);
+          pdf.text('Halaman ' + data.pageNumber + ' dari ' + pageCountExp, 196, 287, { align: 'right' });
         }
       });
-      doc.save("Rekap-Peserta-" + slug(selectedEvent.name) + ".pdf");
+      if (typeof pdf.putTotalPages === 'function') pdf.putTotalPages(pageCountExp);
+      pdf.save('Rekap-Peserta-' + slug(selectedEvent.name) + '.pdf');
     }
     toast('File PDF berhasil dibuat.');
-  } catch(e){ toast(errText(e)); }
-  finally { hideLoading(); }
+  } catch (e) {
+    toast(errText(e));
+  } finally { hideLoading(); }
 }
 
-function exportCSV(){
-  if(!selectedEvent){ toast('Pilih kegiatan terlebih dahulu.'); return; }
-  const rows=[['Tanggal','Nama Kegiatan','Jenis','Uraian','Nama Peserta','Metode','Masuk (Rp)','Keluar (Rp)','Status']];
-  transactions.forEach(t=>{
-    rows.push([t.paymentDate, selectedEvent.name, typeName(t.type), t.note, memberName(t.memberId), t.method, t.type!=='expense'?t.amount:0, t.type==='expense'?t.amount:0, t.status]);
-  });
-  const csv = rows.map(r=>r.map(v=>'"' + String(v||'').replace(/"/g,'""') + '"').join(';')).join('\r\n');
-  const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8;'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = "BKU-" + slug(selectedEvent.name) + ".csv"; a.click();
-  toast('File CSV diunduh.');
+function downloadCsvFile(filename, rows) {
+  const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function terbilang(n){
-  if(n===0)return'nol'; const a=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
-  function w(x){
-    if(x<12)return a[x]; if(x<20)return w(x-10)+' belas'; if(x<100)return w(Math.floor(x/10))+' puluh '+w(x%10);
-    if(x<200)return 'seratus '+w(x-100); if(x<1000)return w(Math.floor(x/100))+' ratus '+w(x%100);
-    if(x<2000)return 'seribu '+w(x-1000); if(x<1e6)return w(Math.floor(x/1000))+' ribu '+w(x%1000);
-    if(x<1e9)return w(Math.floor(x/1e6))+' juta '+w(x%1e6); return String(x);
+async function exportCSV() {
+  const targetId = $('#reportEvent')?.value || selectedEvent?.id;
+  if (!targetId) { toast('Pilih kegiatan terlebih dahulu.'); return; }
+  showLoading('Menyiapkan file CSV Buku Kas…');
+  try {
+    if (!selectedEvent || selectedEvent.id !== targetId) { await loadEventDetails(targetId); }
+    const rows = [['No. Kuitansi', 'Tanggal', 'Nama Kegiatan', 'Jenis', 'Uraian', 'Nama Peserta', 'Metode', 'Referensi', 'Masuk (Rp)', 'Keluar (Rp)', 'Status']];
+    transactions.forEach(t => {
+      rows.push([
+        t.type === 'payment' ? kwCode(t.id) : '',
+        t.paymentDate || '',
+        selectedEvent.name,
+        typeName(t.type),
+        t.note || '',
+        (t.memberId || t.memberNameSnapshot) ? memberName(t.memberId, t) : '',
+        t.method || '',
+        t.reference || '',
+        t.type !== 'expense' ? Number(t.amount || 0) : 0,
+        t.type === 'expense' ? Number(t.amount || 0) : 0,
+        t.status || 'active'
+      ]);
+    });
+    downloadCsvFile('BKU-' + slug(selectedEvent.name) + '.csv', rows);
+    toast('File CSV Buku Kas diunduh.');
+  } catch (e) { toast(errText(e)); } finally { hideLoading(); }
+}
+
+async function exportMembersCSV() {
+  const targetId = $('#reportEvent')?.value || selectedEvent?.id;
+  if (!targetId) { toast('Pilih kegiatan terlebih dahulu.'); return; }
+  showLoading('Menyiapkan file CSV Rekap Peserta…');
+  try {
+    if (!selectedEvent || selectedEvent.id !== targetId) { await loadEventDetails(targetId); }
+    const fStatus = $('#reportStatusFilter')?.value || 'all';
+    const fGender = $('#reportGenderFilter')?.value || 'all';
+    const list = members
+      .map(m => ({ m, st: getMemberStats(m) }))
+      .filter(({ m, st }) => matchMemberStatus(st, fStatus) && matchMemberGender(m, fGender));
+    const rows = [['No', 'Nama Peserta', 'Jenis Kelamin', 'No HP / WA', 'Wajib Iuran (Rp)', 'Terbayar (Rp)', 'Sisa (Rp)', 'Status', 'Jumlah Pembayaran', 'Catatan']];
+    list.forEach(({ m, st }, i) => {
+      rows.push([
+        i + 1,
+        m.name || '',
+        genderLabel(m.gender),
+        m.phone || '',
+        st.due,
+        st.paid,
+        st.sisa,
+        statusLabelText(st.status),
+        getMemberPayments(m.id).length,
+        m.notes || ''
+      ]);
+    });
+    downloadCsvFile('Rekap-Peserta-' + slug(selectedEvent.name) + '.csv', rows);
+    toast('File CSV Rekap Peserta diunduh.');
+  } catch (e) { toast(errText(e)); } finally { hideLoading(); }
+}
+
+function terbilang(n) {
+  n = Math.floor(Number(n || 0));
+  if (!Number.isFinite(n)) return '';
+  if (n < 0) return 'minus ' + terbilang(Math.abs(n));
+  if (n === 0) return 'nol';
+  const a = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+  function w(x) {
+    if (x < 12) return a[x];
+    if (x < 20) return w(x - 10) + ' belas';
+    if (x < 100) return w(Math.floor(x / 10)) + ' puluh' + (x % 10 ? ' ' + w(x % 10) : '');
+    if (x < 200) return 'seratus' + (x - 100 ? ' ' + w(x - 100) : '');
+    if (x < 1000) return w(Math.floor(x / 100)) + ' ratus' + (x % 100 ? ' ' + w(x % 100) : '');
+    if (x < 2000) return 'seribu' + (x - 1000 ? ' ' + w(x - 1000) : '');
+    if (x < 1e6) return w(Math.floor(x / 1000)) + ' ribu' + (x % 1000 ? ' ' + w(x % 1000) : '');
+    if (x < 1e9) return w(Math.floor(x / 1e6)) + ' juta' + (x % 1e6 ? ' ' + w(x % 1e6) : '');
+    if (x < 1e12) return w(Math.floor(x / 1e9)) + ' miliar' + (x % 1e9 ? ' ' + w(x % 1e9) : '');
+    if (x < 1e15) return w(Math.floor(x / 1e12)) + ' triliun' + (x % 1e12 ? ' ' + w(x % 1e12) : '');
+    return String(x);
   }
-  return w(Math.floor(n)).replace(/\s+/g,' ').trim();
+  return w(n).replace(/\s+/g, ' ').trim();
 }
 
 // Event Listeners Initialization
-$('#loginForm').addEventListener('submit',async e=>{
-  e.preventDefault(); $('#loginError').textContent='';
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('#loginError').textContent = '';
   showLoading('Proses Masuk…');
-  try{ await signInWithEmailAndPassword(auth,$('#email').value.trim(),$('#password').value); }
-  catch(ex){ $('#loginError').textContent=errText(ex); }
-  finally{ hideLoading(); }
+  try { await signInWithEmailAndPassword(auth, $('#email').value.trim(), $('#password').value); }
+  catch (ex) { $('#loginError').textContent = errText(ex); }
+  finally { hideLoading(); }
 });
 
-$('#logoutBtn').onclick=()=>signOut(auth);
-document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+$('#logoutBtn').onclick = () => signOut(auth);
+document.querySelectorAll('.navbtn').forEach(b => b.onclick = () => setPage(b.dataset.page));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#modalRoot').innerHTML !== '') closeModal();
+});
 
-onAuthStateChanged(auth,async user=>{
-  currentUser=user;
-  if(user){
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if (user) {
     $('#loginView').classList.add('hidden');
     $('#appView').classList.remove('hidden');
-    $('#userEmail').textContent=user.email||'Admin';
-    try{ await loadEvents(); setPage(currentPage); }
-    catch(e){ $('#mainContent').innerHTML='<div class="panel"><h3>Gagal Memuat Data</h3><p>'+esc(errText(e))+'</p></div>'; }
-  }else{
+    $('#userEmail').textContent = user.email || 'Admin';
+    try { await loadEvents(); setPage(currentPage); }
+    catch (e) { $('#mainContent').innerHTML = '<div class="panel"><h3>Gagal Memuat Data</h3><p>' + esc(errText(e)) + '</p></div>'; }
+  } else {
+    events = [];
+    selectedEvent = null;
+    members = [];
+    transactions = [];
+    currentPage = 'dashboard';
+    resetFilters();
+    closeModal();
+    $('#userEmail').textContent = '';
+    $('#mainContent').innerHTML = '';
     $('#appView').classList.add('hidden');
     $('#loginView').classList.remove('hidden');
   }
